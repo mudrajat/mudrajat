@@ -1,17 +1,19 @@
 export const pageNames = {
-  home: "الرئيسية", about: "من نحن", programs: "البرامج", projects: "مشاريعنا",
-  knowledge: "مركز المعرفة", project: "تفاصيل المشروع", news: "أخبار", article: "تفاصيل الخبر",
-  reports: "التقارير والشفافية", team: "الفريق والشركاء", join: "التطوع والشراكات",
-  contact: "تواصل معنا", faq: "الأسئلة الشائعة", privacy: "سياسة الخصوصية", missing: "صفحة غير موجودة",
+  home: "الرئيسية", about: "من نحن", programs: "البرامج", projects: "المشاريع",
+  knowledge: "المعرفة", project: "تفاصيل المشروع", news: "الأخبار", article: "تفاصيل الخبر",
+  reports: "التقارير", team: "الفريق", join: "التطوع والشراكات",
+  contact: "التواصل", faq: "الأسئلة الشائعة", privacy: "الخصوصية", "code-of-conduct": "مدونة السلوك", missing: "صفحة غير موجودة",
 };
 
 export const sections = {
-  about: [["intro","التعريف بالمؤسسة"],["vision","رؤيتنا"],["mission","رسالتنا"],["values","قيمنا"],["method","منهجيتنا"]],
+  about: [["code-of-conduct","مدونة السلوك"],["reports","التقارير والشفافية"]],
   projects: [["programs","مجالات العمل والتدخلات"],["list","المشاريع"]],
   knowledge: [["guides","الأدلة"],["studies","الدراسات"],["reports","التقارير"],["tools","الأدوات"]],
-  news: [["updates","أخبار المؤسسة"],["activities","الأنشطة"],["partnerships","الشراكات"]],
+  news: [["updates","الأخبار"],["activities","الأنشطة"],["partnerships","الشراكات"]],
 };
 
 export function sectionUrl(page, key) {
+  if (key === "code-of-conduct") return "/code-of-conduct/";
+  if (page === "about" && key === "reports") return "/reports/";
   return key === "programs" ? "/programs/" : "/" + page + "/#" + key;
 }
