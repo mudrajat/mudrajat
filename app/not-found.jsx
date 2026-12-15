@@ -1,0 +1,1 @@
+export default function Missing(){return <div className="empty"><span className="eyebrow">404</span><h1>هذه الصفحة غير موجودة.</h1><p>يمكنك العودة إلى الصفحة الرئيسية ومتابعة التصفح.</p><a href="/" className="btn gold">العودة للرئيسية</a></div>;}

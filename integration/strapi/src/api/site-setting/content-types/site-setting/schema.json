@@ -1,0 +1,51 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "إعدادات مدرجات"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "brand": {
+      "type": "string",
+      "required": true
+    },
+    "organization": {
+      "type": "string",
+      "required": true
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "footer": {
+      "type": "text"
+    },
+    "notice": {
+      "type": "text"
+    },
+    "imageNote": {
+      "type": "text"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "values": {
+      "type": "component",
+      "repeatable": true,
+      "component": "editorial.section"
+    },
+    "slides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "editorial.slide"
+    }
+  }
+}
