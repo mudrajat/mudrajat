@@ -1,82 +1,43 @@
-const photos = [
-  "/assets/learning-workshop.jpg", "/assets/livelihood-workshop.jpg", "/assets/community-terraces.jpg",
-];
-const section = (key, title, body = "") => ({ key, title, body });
-const page = (slug, title, summary, sections = [], image = null) => ({ slug, title, summary, sections, image });
+const organizationStatement = "مؤسسة مُدرجات للتنمية، نلتقي حول احتياجات المجتمع، ونفتح أبوابًا للتعلّم والعمل والمشاركة في بناء مستقبل أفضل.";
+const page = (slug, title, titleEn) => ({ slug, title, titleEn, summary: "", summaryEn: "", sections: [] });
+
 export const pages = [
-  page("home","الرئيسية","من المجتمع، ومع المجتمع.",[
-    section("intro","التنمية تبدأ بالإنسان.\nوتكبر بالعمل المشترك.","مؤسسة مجتمع مدني محلية تنموية. نلتقي حول احتياجات المجتمع، ونفتح أبوابًا للتعلّم والعمل والمشاركة في بناء مستقبل أفضل."),
-    section("programs","برامجنا","برامج مقترحة لبناء القدرات وتعزيز مشاركة المجتمع في صنع فرصه."),
-    section("values","قيم تقود العمل"), section("projects","مشاريع ومبادرات"),
-    section("featured","نفتح أبواب التعلّم،\nونبني فرصًا للمستقبل.","مساحة لعرض مشروع المؤسسة وأهدافه وأنشطته ونتائجه المعتمدة."),
-    section("community","لكل مشاركة، قصة تستحق أن تُروى.","هنا نشارك أخبار الأنشطة وقصص المشاركين بعد الحصول على موافقتهم وتوثيقها."),
-    section("reports","التقارير والشفافية"), section("join","معًا، نفتح آفاقًا"),
-  ]),
-  page("about","من نحن","مؤسسة مدرجات للتنمية",[
-    section("intro","التعريف بالمؤسسة","مدرجات مؤسسة مجتمع مدني محلية تعمل في مجال التنمية."),
-    section("vision","رؤيتنا","مجتمع قادر على المشاركة في تنميته، يمتلك فرص التعلّم والعمل."),
-    section("mission","رسالتنا","دعم القدرات والمبادرات المحلية من خلال التعاون والمشاركة."),
-    section("values","قيمنا"),section("method","منهجيتنا","تبدأ المنهجية المقترحة بالاستماع إلى احتياجات المجتمع، ثم تصميم المبادرات مع المشاركين، ومتابعة التنفيذ والاستفادة من النتائج."),
-  ]),
-  page("programs","مجالات العمل والتدخلات","تصور أولي لمجالات العمل. تُستبدل هذه الأمثلة ببرامج المؤسسة المعتمدة.",[
-    section("listen","الاستماع لاحتياجات المجتمع"),section("design","تصميم المبادرات مع المشاركين"),section("follow","التنفيذ والمتابعة والتعلّم"),
-  ],photos[0]),
-  page("projects","مشاريعنا","تعرّف على مجالات عمل مدرجات وتدخّلاتها، وتصفّح المشاريع.",[],photos[1]),
-  page("knowledge","مركز المعرفة","الأدلة والدراسات والتقارير والأدوات التي تتيحها المؤسسة."),
-  page("news","أخبار","تابع أخبار المؤسسة وأنشطتها وشراكاتها.",[],photos[2]),
-  page("reports","الثقة تبدأ بالوضوح.","مساحة للتقارير والوثائق والسياسات المعتمدة."),
-  page("team","نلتقي حول هدف مشترك.","واجهة مقترحة للتعريف بالفريق والجهات الشريكة.",[
-    section("management","الإدارة","الاسم يُضاف لاحقًا"),section("program","البرامج","الاسم يُضاف لاحقًا"),section("communication","التواصل","الاسم يُضاف لاحقًا"),
-    section("partners","شركاؤنا","تُضاف أسماء وشعارات الجهات الشريكة بعد موافقتها."),
-  ]),
-  page("join","كن جزءًا من الخطوة القادمة.","واجهة للتطوع وتقديم مقترحات الشراكة.",[
-    section("intro","هناك أكثر من طريقة للمشاركة.","شارك بخبرتك، أو اقترح مبادرة، أو افتح بابًا للتعاون. تُضاف شروط التطوع والفرص المتاحة عند اعتمادها."),
-  ],photos[0]),
-  page("contact","يسعدنا أن نسمع منك.","للاستفسارات والمقترحات وفرص التعاون.",[
-    section("intro","لنبقَ على تواصل.","تُضاف بيانات التواصل الرسمية والعنوان وساعات العمل هنا بعد تأكيدها من المؤسسة."),
-  ]),
-  page("faq","أسئلة شائعة.","إجابات أولية عن استخدام الموقع.",[
-    section("programs","كيف أتعرف على البرامج؟","انتقل إلى صفحة البرامج، ثم اختر المجال المطلوب."),
-    section("join","كيف أتطوع؟","انتقل إلى صفحة التطوع والشراكات. النموذج الحالي للمعاينة فقط."),
-    section("reports","أين أجد التقارير؟","تُتاح التقارير المعتمدة في صفحة التقارير والشفافية عند إضافتها."),
-  ]),
-  page("privacy","الخصوصية.","مساحة مخصصة لسياسة المؤسسة قبل إطلاق الموقع.",[
-    section("preview","البيانات في هذه المعاينة","لا ترسل نماذج المعاينة البيانات المدخلة ولا تحفظها."),
-    section("forms","قبل تشغيل النماذج","تُضاف سياسة معتمدة توضح الغرض من جمع البيانات ومدة الاحتفاظ بها وطرق التواصل بشأنها."),
-  ]),
+  {...page("home", "الرئيسية", "Home"), sections: [{key: "intro", title: organizationStatement, titleEn: "At Mudrajat Development Foundation, we come together around community needs and open doors to learning, work, and participation in building a better future."}]},
+  page("about", "من نحن", "About"),
+  page("programs", "البرامج", "Programs"),
+  page("projects", "المشاريع", "Projects"),
+  page("knowledge", "المعرفة", "Knowledge"),
+  page("news", "الأخبار", "News"),
+  page("reports", "التقارير", "Reports"),
+  page("team", "الفريق", "Team"),
+  page("join", "التطوع والشراكات", "Volunteering and Partnerships"),
+  page("contact", "التواصل", "Contact"),
+  page("faq", "الأسئلة الشائعة", "Frequently Asked Questions"),
+  page("privacy", "الخصوصية", "Privacy"),
+  page("code-of-conduct", "مدونة السلوك", "Code of Conduct"),
 ];
 
 export const settings = {
-  brand:"مُدرّجات", organization:"مؤسسة مدرجات للتنمية", logo:"/assets/logo.png",
-  notice:"معاينة تصميم — المحتوى والبرامج أمثلة توضيحية، وليست معلومات معتمدة عن المؤسسة.",
-  imageNote:"الصور مولّدة بالذكاء الاصطناعي لتوضيح التصميم، ولا توثّق أنشطة فعلية للمؤسسة.",
-  caption:"صورة مولّدة لتوضيح التصميم", footer:"مساحة للعمل المشترك، وفرص تنمو مع الإنسان والمجتمع.",
-  values:[
-    section("people","الإنسان أولًا","كرامة الإنسان وتكافؤ الفرص."),
-    section("community","المشاركة تصنع الفرق","عمل مشترك مع المجتمع ومن أجله."),
-    section("trust","الثقة تبدأ بالوضوح","شفافية في العمل وتعلّم من النتائج."),
-  ],
-  slides:[
-    {image:photos[2],alt:"تعاون في مدرجات زراعية يمنية",label:"مع المجتمع",small:"الإنسان في قلب التنمية",title:"خطوات صغيرة.\nفرص أوسع.",accent:"وأثر نبنيه معًا.",copy:"من المجتمع، ومع المجتمع. نفتح مساحة للتعلّم والمشاركة، ونحوّل الأفكار إلى خطوات تنموية ملموسة.",link:"/about/",button:"تعرّف على مدرجات"},
-    {image:photos[0],alt:"جلسة تعلّم جماعي",label:"نبني القدرات",small:"مساحة للتعلّم والمشاركة",title:"بالمعرفة نبدأ.",accent:"وبالمشاركة نتقدّم.",copy:"فرص للتعلّم وتبادل الخبرات. لأن تنمية المجتمع تبدأ بقدرة أفراده على صنع فرصهم.",link:"/programs/",button:"اكتشف برامجنا"},
-    {image:photos[1],alt:"ورشة عمل ومهارات مهنية",label:"نفتح الفرص",small:"مهارات تتحوّل إلى عمل",title:"لكل مهارة فرصة.",accent:"ولكل خطوة أثر.",copy:"أفكار تنمو بالتعاون، ومهارات تفتح آفاقًا جديدة للعمل والمبادرات المحلية.",link:"/projects/",button:"استكشف المشاريع"},
+  organization: "مؤسسة مُدرجات للتنمية",
+  organizationStatement,
+  organizationStatementEn: "At Mudrajat Development Foundation, we come together around community needs and open doors to learning, work, and participation in building a better future.",
+  logo: "/assets/logo.png",
+  socialLinks: {
+    instagram: "REPLACE_WITH_OFFICIAL_INSTAGRAM_URL",
+    facebook: "REPLACE_WITH_OFFICIAL_FACEBOOK_URL",
+    youtube: "REPLACE_WITH_OFFICIAL_YOUTUBE_URL",
+  },
+  videoSource: "REPLACE_WITH_APPROVED_VIDEO_SOURCE",
+  gallery: [],
+  values: [],
+  slides: [
+    {image: "/assets/community-terraces.jpg"},
+    {image: "/assets/learning-workshop.jpg"},
+    {image: "/assets/livelihood-workshop.jpg"},
   ],
 };
 
-export const programs = [
-  ["learning","التعليم وبناء القدرات","فرص للتعلّم وتطوير المهارات، وبناء قدرات الأفراد للمشاركة في تنمية مجتمعهم."],
-  ["livelihood","التمكين الاقتصادي","مبادرات لدعم المهارات المهنية وتطوير فرص العمل والمشروعات المحلية."],
-  ["participation","المشاركة المجتمعية","مساحات للحوار والتعاون، ومبادرات يشارك فيها أفراد المجتمع لتحديد احتياجاتهم والعمل عليها."],
-].map(([slug,title,summary],i)=>({slug,title,summary,image:photos[i]}));
-
-const details = [
-  section("activities","الأهداف والأنشطة","تُضاف الأنشطة ومدة التنفيذ وموقع المشروع بعد اعتمادها من المؤسسة."),
-  section("results","النتائج","تُعرض النتائج بعد توثيقها."),
-];
-export const projects = [
-  ["skills","مهارات تفتح آفاقًا","بناء القدرات"],["community","مبادرات من المجتمع","المشاركة المجتمعية"],["shared-spaces","مساحات للعمل المشترك","المشاركة المجتمعية"],
-].map(([slug,title,category],i)=>({slug,title,category,image:photos[i],summary:"تُضاف معلومات المشروع بعد اعتمادها.",sections:details}));
-export const articles = [
-  ["learning","مساحة جديدة للتعلّم","updates"],["dialogue","حوار حول أولويات المجتمع","activities"],["story","قصة مشاركة وأثر","activities"],
-].map(([slug,title,category],i)=>({slug,title,category,image:photos[i],summary:"محتوى توضيحي لعرض صفحة التفاصيل.",sections:[section("story","المشاركة تصنع البداية","هنا يُعرض وصف معتمد يوضح السياق وأهداف النشاط والفئات المشاركة.")]}));
-export const resources = ["التقرير السنوي","تقرير البرامج والأنشطة","السياسات والحوكمة"].map(title=>({title,category:"reports",file:null}));
+export const programs = [];
+export const projects = [];
+export const articles = [];
+export const resources = [];
