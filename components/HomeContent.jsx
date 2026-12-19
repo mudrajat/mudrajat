@@ -51,23 +51,6 @@ export function HomeContent({ page, settings, programs, projects, fieldReports, 
         </div>
       </section>
 
-      {/* Values dark band: "عن المؤسسة" replaced with "مدونة السلوك" */}
-      <section className="m-dark">
-        <SectionTitle
-          title={pick(s.values, "title", locale) || (locale === "en" ? "Values Guiding Our Work" : "قيم تقود العمل")}
-          href="/about/#code-of-conduct"
-          label={t.codeOfConduct}
-        />
-        <div className="cards">
-          {(settings.values || []).map((v) => (
-            <a className="card" href="/about/#values" key={v.key}>
-              <h3>{pick(v, "title", locale)}</h3>
-              <p>{pick(v, "body", locale)}</p>
-            </a>
-          ))}
-        </div>
-      </section>
-
       {/* Knowledge section: replaced "مشاريع ومبادرات" with "معرفة", removed "جميع المشاريع" and "استكشف المشروع" */}
       <section className="knowledge-home-section">
         <SectionTitle
