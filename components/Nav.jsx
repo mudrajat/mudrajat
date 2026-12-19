@@ -1,107 +1,295 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { sections, sectionUrl } from "../content/navigation";
-import { localizedHref, text } from "../content/i18n";
-import {useSiteLocale} from "./Locale";
+import { getPageName, getSections, primaryNav, sectionUrl } from "../content/navigation";
+import { useLocale } from "./Locale";
+import { BrandLogo } from "./BrandLogo";
+import { SearchIconSvg, SocialLinks } from "./SocialIcons";
 
-const navigationItems = ["home", "about", "programs", "projects", "knowledge", "news"];
-const socials = ["instagram", "facebook", "youtube"];
-
-function SocialIcon({name}) {
-  if (name === "instagram") return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" className="icon-fill"/></svg>;
-  if (name === "facebook") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.4 1 11 1 9 3 9 6.7V9H6v4h3v8z" className="icon-fill"/></svg>;
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path className="icon-fill" d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.9a3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.7 15.5v-7l6 3.5z"/></svg>;
-}
-
-export function SocialLinks({links = {}, locale = "ar"}) {
-  return <div className="social-links" role="group" aria-label={locale === "en" ? "Social media" : "وسائل التواصل الاجتماعي"}>
-    {socials.map(name => {
-      const url = links[name];
-      const configured = typeof url === "string" && /^https?:\/\//i.test(url) && !/REPLACE|example\.com/i.test(url);
-      const label = name === "youtube" ? "YouTube" : name[0].toUpperCase() + name.slice(1);
-      return configured
-        ? <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={label}><SocialIcon name={name}/></a>
-        : <span key={name} className="social-unconfigured" role="img" aria-label={`${label} — ${text("social.missing", locale)}`} title={text("social.missing", locale)}><SocialIcon name={name}/></span>;
-    })}
-  </div>;
-}
-
-export function SkipLink() {
-  const [locale] = useSiteLocale();
-  return <a className="skip-link" href="#content">{text("page.skip",locale)}</a>;
-}
-
-export function Navigation({ settings }) {
+export function Navigation({ settings, searchIndex = [] }) {
+  const { locale, toggleLocale, t } = useLocale();
   const root = useRef(null);
   const menuButton = useRef(null);
-  const searchButton = useRef(null);
   const searchInput = useRef(null);
   const [mobile, setMobile] = useState(false);
   const [group, setGroup] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [locale, locationHref] = useSiteLocale();
-  const path = usePathname().split("/").filter(Boolean);
+  const [query, setQuery] = useState("");
+  const pathname = usePathname() || "/";
+  const path = pathname.split("/").filter(Boolean);
   const page = path[0] || "home";
-  const current = ({"code-of-conduct": "about", project: "projects", article: "news", reports: "about"})[page] || page;
-  const close = () => {setMobile(false);setGroup(null);};
+  const current =
+    {
+      project: "knowledge",
+      projects: "knowledge",
+      article: "reports",
+      news: "reports",
+      "code-of-conduct": "about",
+    }[page] || page;
+
+  function closeAll() {
+    setMobile(false);
+    setGroup(null);
+    setSearchOpen(false);
+  }
 
   useEffect(() => {
-    if (searchOpen) searchInput.current?.focus();
+    function outside(event) {
+      if (!root.current?.contains(event.target)) {
+        setMobile(false);
+        setGroup(null);
+      }
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+
+  useEffect(() => {
+    if (searchOpen) {
+      requestAnimationFrame(() => searchInput.current?.focus());
+    }
+  }, [searchOpen]);
+
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key === "Escape" && searchOpen) {
+        setSearchOpen(false);
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [searchOpen]);
 
   function keyboard(event) {
-    if (event.key !== "Escape") return;
-    if (searchOpen) {
-      setSearchOpen(false);
-      searchButton.current?.focus();
-      return;
+    if (event.key === "Escape") {
+      if (group) {
+        root.current.querySelector("#toggle-" + group)?.focus();
+        setGroup(null);
+      } else if (mobile) {
+        menuButton.current?.focus();
+        setMobile(false);
+      }
     }
-    if (group) root.current.querySelector("#toggle-" + group)?.focus();
-    else menuButton.current?.focus();
-    if (group) setGroup(null); else close();
   }
 
-  return <header ref={root} onKeyDown={keyboard}><div className="wrap head">
-    <a className="brand" href={localizedHref("/", locale)} aria-label={text("nav.home", locale)}>
-      {settings.logo && <img className="brand-logo" src={settings.logo} alt={text("logo.alt", locale)}/>}
-    </a>
-    <nav id="primary" className={"nav"+(mobile?" open":"")} aria-label={text("menu.label", locale)} onBlur={e=>{if (!e.currentTarget.contains(e.relatedTarget)) setGroup(null);}}>
-      {navigationItems.map(key=>{
-        const items = sections[key] || [];
-        return <div className="nav-group" key={key}
-          onPointerEnter={e=>{if(items.length && e.pointerType === "mouse" && matchMedia("(min-width:851px)").matches)setGroup(key);}}
-          onPointerLeave={e=>{if(items.length && e.pointerType === "mouse" && matchMedia("(min-width:851px)").matches)setGroup(null);}}
-          onKeyDown={e=>{if(items.length && e.key === "ArrowDown"){e.preventDefault();setGroup(key);requestAnimationFrame(()=>document.querySelector("#submenu-"+key+" a")?.focus());}}}>
-          <div className="nav-trigger"><a href={localizedHref(key==="home"?"/":"/"+key+"/", locale)} onClick={close} className={current===key?"current":""} aria-current={current===key?"page":undefined}>{text("nav."+key, locale)}</a>
-            {items.length > 0 && <button className="sub-toggle" id={"toggle-"+key} aria-expanded={group===key} aria-controls={"submenu-"+key} aria-label={`${text("subnav.label",locale)} ${text("nav."+key,locale)}`} onClick={()=>setGroup(group===key?null:key)}/>}</div>
-          {items.length > 0 && <div className="sub-panel" id={"submenu-"+key} hidden={group!==key}>{items.map(([id,title])=><a key={id} href={localizedHref(sectionUrl(key,id),locale)} onClick={close}>{text("section."+key+"."+id,locale) || title}</a>)}</div>}
-        </div>;
-      })}
-    </nav>
-    <div className="header-tools">
-      <SocialLinks links={settings.socialLinks} locale={locale}/>
-      <button ref={searchButton} className="icon-button search-toggle" aria-label={text(searchOpen?"search.close":"search.open",locale)} aria-expanded={searchOpen} aria-controls="site-search" onClick={()=>{setMobile(false);setGroup(null);setSearchOpen(!searchOpen);}}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
-      </button>
-      <a className="language-toggle" href={localizedHref(locationHref,locale === "ar" ? "en" : "ar")} lang={locale === "ar" ? "en" : "ar"} hrefLang={locale === "ar" ? "en" : "ar"}>{text("language.switch",locale)}</a>
-      <button ref={menuButton} className="menu" aria-label={text(mobile?"menu.close":"menu.open",locale)} aria-expanded={mobile} aria-controls="primary" onClick={()=>{setMobile(!mobile);setGroup(null);setSearchOpen(false);}}>{mobile?"×":"☰"}</button>
-    </div>
-    <form id="site-search" className="site-search" role="search" action={localizedHref("/search/",locale)} method="get" hidden={!searchOpen}>
-      <label className="visually-hidden" htmlFor="site-search-input">{text("search.label",locale)}</label>
-      <input ref={searchInput} id="site-search-input" name="q" type="search" placeholder={text("search.placeholder",locale)} required/>
-      {locale === "en" && <input type="hidden" name="lang" value="en"/>}
-      <button type="submit" className="btn gold">{text("search.submit",locale)}</button>
-    </form>
-  </div></header>;
-}
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return searchIndex
+      .filter((item) => {
+        const hay = [item.title, item.titleEn, item.summary, item.summaryEn, item.extra]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      })
+      .slice(0, 8);
+  }, [query, searchIndex]);
 
-export function SiteFooter({settings}) {
-  const [locale] = useSiteLocale();
-  const links = ["about", "code-of-conduct", "programs", "projects", "knowledge", "reports", "team", "join", "contact", "faq", "privacy"];
-  return <footer><div className="wrap">
-    <div className="footer-main"><a className="footer-brand" href={localizedHref("/",locale)}><img src={settings.logo} alt={text("logo.alt",locale)}/></a><SocialLinks links={settings.socialLinks} locale={locale}/></div>
-    <nav className="links" aria-label={locale === "en" ? "Footer navigation" : "روابط التذييل"}>{links.map(key=><a key={key} href={localizedHref("/"+key+"/",locale)}>{text("nav."+key,locale)}</a>)}</nav>
-    <div className="foot-bottom"><span>© {new Date().getFullYear()} {text("footer.copyright",locale)}</span></div>
-  </div></footer>;
+  return (
+    <>
+      <a className="skip-link" href="#content">
+        {t.skipToContent}
+      </a>
+      <header ref={root} onKeyDown={keyboard}>
+        <div className="wrap head">
+          <a className="brand" href="/" aria-label={locale === "en" ? settings.organizationEn : settings.organization}>
+            <BrandLogo variant="header" locale={locale} />
+          </a>
+
+          <nav
+            id="primary"
+            className={"nav" + (mobile ? " open" : "")}
+            aria-label={t.mainNavLabel}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setGroup(null);
+            }}
+          >
+            {primaryNav.map((key) => {
+              const items = getSections(key, locale);
+              const label = getPageName(key, locale);
+              const hasSub = items.length > 0;
+              return (
+                <div
+                  className="nav-group"
+                  key={key}
+                  onPointerEnter={(e) => {
+                    if (hasSub && e.pointerType === "mouse" && matchMedia("(min-width:961px)").matches) {
+                      setGroup(key);
+                    }
+                  }}
+                  onPointerLeave={(e) => {
+                    if (hasSub && e.pointerType === "mouse" && matchMedia("(min-width:961px)").matches) {
+                      setGroup(null);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (hasSub && e.key === "ArrowDown") {
+                      e.preventDefault();
+                      setGroup(key);
+                      requestAnimationFrame(() =>
+                        document.querySelector("#submenu-" + key + " a")?.focus()
+                      );
+                    }
+                  }}
+                >
+                  <div className="nav-trigger">
+                    <a
+                      href={"/" + key + "/"}
+                      onClick={closeAll}
+                      className={current === key ? "current" : ""}
+                      aria-current={current === key ? "location" : undefined}
+                    >
+                      {label}
+                    </a>
+                    {hasSub && (
+                      <button
+                        type="button"
+                        className="sub-toggle"
+                        id={"toggle-" + key}
+                        aria-expanded={group === key}
+                        aria-controls={"submenu-" + key}
+                        aria-label={label}
+                        onClick={() => setGroup(group === key ? null : key)}
+                      />
+                    )}
+                  </div>
+                  {hasSub && (
+                    <div className="sub-panel" id={"submenu-" + key} hidden={group !== key}>
+                      {items.map(([id, title]) => (
+                        <a key={id} href={sectionUrl(key, id)} onClick={closeAll}>
+                          {title}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            <div className="mobile-drawer-extras">
+              <SocialLinks socials={settings.socials} className="header-socials-mobile" />
+            </div>
+          </nav>
+
+          <div className="head-tools">
+            <SocialLinks socials={settings.socials} className="header-socials" />
+            <span className="tool-divider" aria-hidden="true" />
+            <button
+              type="button"
+              className="icon-tool search-trigger"
+              aria-label={t.openSearch}
+              aria-expanded={searchOpen}
+              onClick={() => {
+                setSearchOpen(true);
+                setMobile(false);
+                setGroup(null);
+              }}
+            >
+              <SearchIconSvg />
+            </button>
+            <button
+              type="button"
+              className="lang-toggle"
+              aria-label={t.switchLangLabel}
+              onClick={toggleLocale}
+            >
+              {t.switchLangShort}
+            </button>
+            <button
+              type="button"
+              ref={menuButton}
+              className="menu"
+              aria-label={mobile ? t.closeMenu : t.openMenu}
+              aria-expanded={mobile}
+              aria-controls="primary"
+              onClick={() => {
+                setMobile(!mobile);
+                setGroup(null);
+              }}
+            >
+              {mobile ? "✕" : "☰"}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {searchOpen && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.searchTitle}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSearchOpen(false);
+          }}
+        >
+          <div className="search-modal">
+            <div className="search-modal-head">
+              <form
+                action="/search/"
+                method="get"
+                className="search-modal-form"
+                onSubmit={(e) => {
+                  if (!query.trim()) e.preventDefault();
+                }}
+              >
+                <span className="search-modal-icon" aria-hidden="true">
+                  <SearchIconSvg />
+                </span>
+                <input
+                  ref={searchInput}
+                  type="search"
+                  name="q"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t.searchPlaceholder}
+                  aria-label={t.searchTitle}
+                />
+                <button type="submit" className="btn gold search-submit-btn">
+                  {t.searchButton}
+                </button>
+              </form>
+              <button
+                type="button"
+                className="modal-close"
+                aria-label={t.closeSearch}
+                onClick={() => setSearchOpen(false)}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="search-modal-body">
+              {!query.trim() ? (
+                <p className="search-hint">{t.searchEmpty}</p>
+              ) : results.length === 0 ? (
+                <p className="search-hint">{t.searchNoResults}</p>
+              ) : (
+                <>
+                  <p className="search-count">{t.searchResultsCount(results.length)}</p>
+                  <ul className="search-results-list">
+                    {results.map((item, idx) => (
+                      <li key={item.href + idx}>
+                        <a href={item.href} onClick={() => setSearchOpen(false)}>
+                          <span className="search-kind">{t.searchKinds[item.kind] || item.kind}</span>
+                          <strong>{locale === "en" ? item.titleEn : item.title}</strong>
+                          {(locale === "en" ? item.summaryEn : item.summary) && (
+                            <p>{locale === "en" ? item.summaryEn : item.summary}</p>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }

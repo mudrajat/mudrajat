@@ -1,19 +1,98 @@
 export const pageNames = {
-  home: "الرئيسية", about: "من نحن", programs: "البرامج", projects: "المشاريع",
-  knowledge: "المعرفة", project: "تفاصيل المشروع", news: "الأخبار", article: "تفاصيل الخبر",
-  reports: "التقارير", team: "الفريق", join: "التطوع والشراكات",
-  contact: "التواصل", faq: "الأسئلة الشائعة", privacy: "الخصوصية", "code-of-conduct": "مدونة السلوك", missing: "صفحة غير موجودة",
+  ar: {
+    home: "الرئيسية",
+    about: "من نحن؟",
+    "code-of-conduct": "مدونة السلوك",
+    programs: "برامجنا",
+    projects: "مشاريعنا",
+    knowledge: "معرفة",
+    project: "تفاصيل المشروع",
+    news: "الأخبار",
+    article: "تفاصيل الخبر",
+    reports: "تقارير",
+    videos: "الفيديو",
+    gallery: "الجاليري",
+    team: "فريق المؤسسة",
+    join: "التطوع والشراكات",
+    contact: "تواصل معنا",
+    faq: "الأسئلة الشائعة",
+    privacy: "سياسة الخصوصية",
+    search: "البحث",
+    missing: "صفحة غير موجودة",
+  },
+  en: {
+    home: "Home",
+    about: "Who We Are",
+    "code-of-conduct": "Code of Conduct",
+    programs: "Programs",
+    projects: "Projects",
+    knowledge: "Knowledge",
+    project: "Project Details",
+    news: "News",
+    article: "Article Details",
+    reports: "Reports",
+    videos: "Videos",
+    gallery: "Gallery",
+    team: "Our Team",
+    join: "Volunteering & Partnerships",
+    contact: "Contact Us",
+    faq: "FAQ",
+    privacy: "Privacy Policy",
+    search: "Search",
+    missing: "Page Not Found",
+  },
 };
+
+export const primaryNav = ["about", "programs", "knowledge", "reports", "videos", "gallery"];
 
 export const sections = {
-  about: [["code-of-conduct","مدونة السلوك"],["reports","التقارير والشفافية"]],
-  projects: [["programs","مجالات العمل والتدخلات"],["list","المشاريع"]],
-  knowledge: [["guides","الأدلة"],["studies","الدراسات"],["reports","التقارير"],["tools","الأدوات"]],
-  news: [["updates","الأخبار"],["activities","الأنشطة"],["partnerships","الشراكات"]],
+  about: [
+    ["intro", { ar: "التعريف بالمؤسسة", en: "About the Foundation" }],
+    ["vision", { ar: "رؤيتنا", en: "Our Vision" }],
+    ["mission", { ar: "رسالتنا", en: "Our Mission" }],
+    ["values", { ar: "قيمنا", en: "Our Values" }],
+    ["code-of-conduct", { ar: "مدونة السلوك", en: "Code of Conduct" }],
+    ["method", { ar: "منهجيتنا", en: "Our Methodology" }],
+    ["governance", { ar: "التقارير والشفافية", en: "Reports & Transparency" }],
+  ],
+  programs: [
+    ["learning", { ar: "التعليم وبناء القدرات", en: "Education & Capacity Building" }],
+    ["livelihood", { ar: "التمكين الاقتصادي", en: "Economic Empowerment" }],
+    ["participation", { ar: "المشاركة المجتمعية", en: "Community Participation" }],
+  ],
+  knowledge: [
+    ["guides", { ar: "الأدلة", en: "Guides" }],
+    ["studies", { ar: "الدراسات", en: "Studies" }],
+    ["tools", { ar: "الأدوات", en: "Tools" }],
+    ["projects", { ar: "مشاريعنا", en: "Our Projects" }],
+  ],
+  projects: [
+    ["programs", { ar: "برامجنا", en: "Our Programs" }],
+    ["list", { ar: "المشاريع", en: "Projects" }],
+  ],
+  reports: [],
+  videos: [],
+  gallery: [],
+  news: [
+    ["updates", { ar: "أخبار المؤسسة", en: "Foundation Updates" }],
+    ["activities", { ar: "الأنشطة", en: "Activities" }],
+    ["partnerships", { ar: "الشراكات", en: "Partnerships" }],
+  ],
 };
 
+export function getPageName(key, locale = "ar") {
+  return pageNames[locale]?.[key] || pageNames.ar[key] || key;
+}
+
+export function getSections(page, locale = "ar") {
+  return (sections[page] || []).map(([key, label]) => [
+    key,
+    typeof label === "string" ? label : label[locale] || label.ar,
+  ]);
+}
+
 export function sectionUrl(page, key) {
-  if (key === "code-of-conduct") return "/code-of-conduct/";
-  if (page === "about" && key === "reports") return "/reports/";
-  return key === "programs" ? "/programs/" : "/" + page + "/#" + key;
+  if (key === "programs") return "/programs/";
+  if (key === "projects") return "/projects/";
+  return "/" + page + "/#" + key;
 }

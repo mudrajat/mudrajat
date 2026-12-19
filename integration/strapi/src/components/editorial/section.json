@@ -12,13 +12,7 @@
       "type": "string",
       "required": true
     },
-    "titleEn": {
-      "type": "string"
-    },
     "body": {
-      "type": "text"
-    },
-    "bodyEn": {
       "type": "text"
     }
   }

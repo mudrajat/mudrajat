@@ -14,18 +14,12 @@
       "type": "string",
       "required": true
     },
-    "titleEn": {
-      "type": "string"
-    },
     "slug": {
       "type": "uid",
       "targetField": "title",
       "required": true
     },
     "summary": {
-      "type": "text"
-    },
-    "summaryEn": {
       "type": "text"
     },
     "image": {
@@ -36,9 +30,6 @@
       ]
     },
     "imageAlt": {
-      "type": "string"
-    },
-    "imageAltEn": {
       "type": "string"
     },
     "position": {
@@ -53,9 +44,6 @@
         "partnerships"
       ],
       "required": true
-    },
-    "categoryEn": {
-      "type": "string"
     },
     "sections": {
       "type": "component",

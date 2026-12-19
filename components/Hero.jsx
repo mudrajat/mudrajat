@@ -1,8 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useLocale } from "./Locale";
+import { pick } from "../content/i18n";
 
-export default function Hero({settings, locale = "ar", statement: suppliedStatement}) {
-  const slides = (settings.slides || []).filter(slide => slide.image);
+export default function Hero({ settings }) {
+  const { locale, dir, t } = useLocale();
+  const slides = settings.slides || [];
+  const statement = pick(settings, "heroStatement", locale);
   const [index, setIndex] = useState(0);
   const [hover, setHover] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -14,25 +18,104 @@ export default function Hero({settings, locale = "ar", statement: suppliedStatem
     const sync = () => setReduced(preference.matches);
     sync();
     preference.addEventListener("change", sync);
-    const observer = hero.current && typeof IntersectionObserver !== "undefined" && new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const observer =
+      hero.current &&
+      typeof IntersectionObserver !== "undefined" &&
+      new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     if (observer) observer.observe(hero.current);
-    return () => {preference.removeEventListener("change",sync);observer?.disconnect();};
+    return () => {
+      preference.removeEventListener("change", sync);
+      if (observer) observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
     if (hover || !visible || reduced || slides.length < 2) return;
     const timer = setInterval(() => {
-      if (!document.hidden) setIndex(i => (i + 1) % slides.length);
-    }, 8500);
+      if (!document.hidden) setIndex((i) => (i + 1) % slides.length);
+    }, 8000);
     return () => clearInterval(timer);
   }, [hover, visible, reduced, slides.length]);
 
-  const statement = suppliedStatement || (locale === "en"
-    ? "At Mudrajat Development Foundation, we come together around community needs and open doors to learning, work, and participation in building a better future."
-    : "مؤسسة مُدرجات للتنمية، نلتقي حول احتياجات المجتمع، ونفتح أبوابًا للتعلّم والعمل والمشاركة في بناء مستقبل أفضل.");
+  if (!slides.length) return null;
 
-  return <section ref={hero} className="cinema" aria-label={locale === "en" ? "Mudrajat Development Foundation" : "مؤسسة مُدرجات للتنمية"} aria-roledescription={locale === "en" ? "carousel" : "عرض شرائح"} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
-    <div className="cinema-scenes" aria-hidden="true">{slides.map((slide,i)=><div key={slide.id || slide.image+"-"+i} className={"cinema-scene"+(i===index?" is-active":"")}><img className="cinema-visual" src={slide.image} alt="" fetchPriority={i===0?"high":"auto"} width="1672" height="941"/></div>)}</div>
-    <div className="cinema-copy"><div><h1>{statement}</h1></div></div>
-  </section>;
+  function onKeyDown(e) {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      const nextStep =
+        (dir === "rtl" ? e.key === "ArrowLeft" : e.key === "ArrowRight") ? 1 : slides.length - 1;
+      setIndex((i) => (i + nextStep) % slides.length);
+    }
+  }
+
+  return (
+    <section
+      ref={hero}
+      className="cinema"
+      aria-label={t.heroAriaLabel}
+      aria-roledescription={t.heroRoleDesc}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      onKeyDown={onKeyDown}
+    >
+      {slides.map((s, i) => {
+        const Heading = i === 0 ? "h1" : "h2";
+        const title = pick(s, "title", locale);
+        const accent = pick(s, "accent", locale);
+        const alt = pick(s, "alt", locale);
+        return (
+          <div
+            key={i}
+            className={"cinema-scene" + (i === index ? " is-active" : "")}
+            aria-hidden={i !== index}
+            inert={i !== index ? "" : undefined}
+          >
+            {s.image && (
+              <img
+                className="cinema-visual"
+                src={s.image}
+                alt={alt}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                width="1672"
+                height="941"
+              />
+            )}
+            <div className="cinema-copy">
+              <div>
+                <Heading>
+                  {title}
+                  {accent && (
+                    <>
+                      <br />
+                      <em>{accent}</em>
+                    </>
+                  )}
+                </Heading>
+                <p className="hero-statement">{statement}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+
+      {slides.length > 1 && (
+        <div className="cinema-bottom">
+          <div className="scene-tabs" role="group" aria-label={t.slideSelectLabel}>
+            {slides.map((s, i) => (
+              <button
+                type="button"
+                key={i}
+                className="scene-tab"
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+              >
+                {pick(s, "label", locale)}
+                <small>{pick(s, "small", locale)}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }

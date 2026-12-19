@@ -1,47 +1,159 @@
 "use client";
-import {useEffect} from "react";
 import Hero from "./Hero";
-import {SectionTitle} from "./UI";
-import {useSiteLocale} from "./Locale";
-import {localizedHref, localizedValue, text} from "../content/i18n";
+import { SectionTitle, Cards } from "./UI";
+import { VideoGallery, PhotoGallery } from "./MediaShowcase";
+import { useLocale } from "./Locale";
+import { pick } from "../content/i18n";
 
-export default function HomeContent({settings,programs,resources}) {
-  const [locale]=useSiteLocale();
-  useEffect(()=>{
-    const timer=setTimeout(()=>{document.title=locale==="en"?"Mudrajat Development Foundation":"مؤسسة مُدرجات للتنمية";},100);
-    return ()=>clearTimeout(timer);
-  },[locale]);
-  const videoSource=typeof settings.videoSource==="string" && !settings.videoSource.startsWith("REPLACE_") && (/^https?:\/\//i.test(settings.videoSource) || settings.videoSource.startsWith("/")) ? settings.videoSource : null;
-  const gallery=(settings.gallery || []).filter(item=>item.image && item.imageAlt);
-  const knowledge=resources.filter(item=>item.category!=="reports");
+export function HomeContent({ page, settings, programs, projects, fieldReports, videos, gallery }) {
+  const { locale, t } = useLocale();
+  const s = Object.fromEntries((page.sections || []).map((item) => [item.key, item]));
+  const featured = projects[0];
 
-  return <>
-    <Hero settings={settings} locale={locale} statement={locale==="en"?settings.organizationStatementEn:settings.organizationStatement}/>
-    <section className="programs-section">
-      <SectionTitle title={text("home.programs",locale)} href="/programs/" locale={locale}/>
-      {programs.length ? <div className="cards">{programs.map(program=><a className="card" href={localizedHref("/programs/#"+encodeURIComponent(program.slug),locale)} key={program.slug}>
-        <h3>{localizedValue(program,"title",locale)}</h3>{localizedValue(program,"summary",locale) && <p>{localizedValue(program,"summary",locale)}</p>}
-      </a>)}</div> : <p className="empty-content">{text("home.contentEmpty",locale)}</p>}
-    </section>
-    <section className="home-code-conduct"><SectionTitle title={text("home.codeOfConduct",locale)} href="/code-of-conduct/" locale={locale}/></section>
-    <section className="home-knowledge">
-      <SectionTitle title={text("home.knowledge",locale)} href="/knowledge/" locale={locale}/>
-      {knowledge.length > 0 && <div className="cards">{knowledge.map((item,index)=><a className="card" href={item.file || localizedHref("/knowledge/",locale)} key={item.slug || item.id || index}><h3>{localizedValue(item,"title",locale)}</h3>{localizedValue(item,"summary",locale) && <p>{localizedValue(item,"summary",locale)}</p>}</a>)}</div>}
-    </section>
-    <section className="video-section" aria-labelledby="video-heading">
-      <h2 id="video-heading">{text("home.video",locale)}</h2>
-      {videoSource ? <video className="home-video" src={videoSource} controls preload="metadata" aria-label={text("home.video",locale)}/> : <p className="empty-content">{text("home.videoEmpty",locale)}</p>}
-    </section>
-    <section className="home-reports"><SectionTitle title={text("home.reports",locale)} href="/reports/" locale={locale}/></section>
-    <section className="gallery-section" aria-labelledby="gallery-heading">
-      <h2 id="gallery-heading">{text("home.gallery",locale)}</h2>
-      {gallery.length ? <div className="photo-gallery">{gallery.map((item,index)=><figure className="gallery-item" key={item.id || item.image || index}>
-        <a href={item.image} aria-label={`${localizedValue(item,"imageAlt",locale)} — ${text("gallery.open",locale)}`}><img src={item.image} alt={localizedValue(item,"imageAlt",locale)} loading="lazy"/></a>
-        {localizedValue(item,"caption",locale) && <figcaption>{localizedValue(item,"caption",locale)}</figcaption>}
-      </figure>)}</div> : <p className="empty-content">{text("home.galleryEmpty",locale)}</p>}
-    </section>
-    <section className="home-contact-cards" aria-label={locale === "en" ? "Other pages" : "صفحات أخرى"}>
-      <div className="portraits">{[["home.volunteer","join"],["home.partnerships","join"],["home.team","team"],["home.contact","contact"]].map(([key,path])=><a key={key} className="portrait-card" href={localizedHref("/"+path+"/",locale)}><h3>{text(key,locale)}</h3></a>)}</div>
-    </section>
-  </>;
+  return (
+    <div className="merged-home">
+      <Hero settings={settings} />
+
+      {s.intro && (
+        <div className="home-intro">
+          <div>
+            <span className="eyebrow">{t.introEyebrow}</span>
+            <h2>{pick(s.intro, "title", locale)}</h2>
+          </div>
+          <p>{pick(s.intro, "body", locale)}</p>
+        </div>
+      )}
+
+      {/* Programs section: heading "برامجنا" is a direct hyperlink; removed "جميع البرامج", intro paragraph, "01/02/03 / مجال العمل", and "تعرّف على المجال" */}
+      <section className="programs-section">
+        <SectionTitle title={pick(s.programs, "title", locale) || (locale === "en" ? "Our Programs" : "برامجنا")} titleHref="/programs/" />
+        <div className="program-rows">
+          {programs.map((p) => (
+            <article className="program-row" key={p.slug}>
+              {p.image && (
+                <a href={"/programs/#" + p.slug} className="program-media-link" tabIndex={-1}>
+                  <img
+                    className="mphoto"
+                    src={p.image}
+                    alt={pick(p, "imageAlt", locale) || pick(p, "title", locale)}
+                    loading="lazy"
+                  />
+                </a>
+              )}
+              <div className="program-row-content">
+                <h3>
+                  <a href={"/programs/#" + p.slug}>{pick(p, "title", locale)}</a>
+                </h3>
+                <p>{pick(p, "summary", locale)}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Values dark band: "عن المؤسسة" replaced with "مدونة السلوك" */}
+      <section className="m-dark">
+        <SectionTitle
+          title={pick(s.values, "title", locale) || (locale === "en" ? "Values Guiding Our Work" : "قيم تقود العمل")}
+          href="/about/#code-of-conduct"
+          label={t.codeOfConduct}
+        />
+        <div className="cards">
+          {(settings.values || []).map((v) => (
+            <a className="card" href="/about/#values" key={v.key}>
+              <h3>{pick(v, "title", locale)}</h3>
+              <p>{pick(v, "body", locale)}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Knowledge section: replaced "مشاريع ومبادرات" with "معرفة", removed "جميع المشاريع" and "استكشف المشروع" */}
+      <section className="knowledge-home-section">
+        <SectionTitle
+          title={pick(s.knowledge, "title", locale) || (locale === "en" ? "Knowledge" : "معرفة")}
+          titleHref="/knowledge/"
+        />
+        {featured && (
+          <a className="overlap" href={"/project/" + encodeURIComponent(featured.slug) + "/"}>
+            {featured.image && (
+              <img
+                className="mphoto"
+                src={featured.image}
+                alt={pick(featured, "imageAlt", locale) || pick(featured, "title", locale)}
+                loading="lazy"
+              />
+            )}
+            <div className="overcopy">
+              <span className="eyebrow">{pick(featured, "category", locale)}</span>
+              <h3>{pick(s.featured, "title", locale) || pick(featured, "title", locale)}</h3>
+              <p>{pick(s.featured, "body", locale) || pick(featured, "summary", locale)}</p>
+            </div>
+          </a>
+        )}
+        <Cards items={projects.slice(0, 3)} kind="project" />
+      </section>
+
+      {/* Reports section: replaced "من المجتمع" with "تقارير", removed "الأخبار والقصص", removed community stories text and "استكشف الأخبار" */}
+      <section className="media-panel reports-home-panel">
+        <SectionTitle
+          title={pick(s.reports, "title", locale) || (locale === "en" ? "Reports" : "تقارير")}
+          titleHref="/reports/"
+        />
+        <div className="cards report-briefs-grid">
+          {fieldReports.slice(0, 3).map((item) => (
+            <a key={item.slug} href="/reports/" className="card report-brief-card">
+              {item.image && (
+                <img
+                  className="mphoto"
+                  src={item.image}
+                  alt={pick(item, "title", locale)}
+                  loading="lazy"
+                />
+              )}
+              <span className="tag">{pick(item, "period", locale)}</span>
+              <h3>{pick(item, "title", locale)}</h3>
+              <p>{pick(item, "summary", locale)}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* New Video window section */}
+      <section className="videos-home-section">
+        <SectionTitle
+          title={pick(s.videos, "title", locale) || (locale === "en" ? "Videos" : "الفيديو")}
+          titleHref="/videos/"
+          href="/videos/"
+          label={t.allVideos}
+        />
+        <VideoGallery items={videos} compact />
+      </section>
+
+      {/* New Photo Gallery window section */}
+      <section className="gallery-home-section">
+        <SectionTitle
+          title={pick(s.gallery, "title", locale) || (locale === "en" ? "Photo Gallery" : "معرض الصور")}
+          titleHref="/gallery/"
+          href="/gallery/"
+          label={t.allGallery}
+        />
+        <PhotoGallery items={gallery} compact />
+      </section>
+
+      {/* Join & Connect section: removed "طرق المشاركة" and removed "اعرف المزيد" from all 4 cards */}
+      <section className="connect-home-section">
+        <SectionTitle
+          title={pick(s.join, "title", locale) || (locale === "en" ? "Together, We Open New Horizons" : "معًا، نفتح آفاقًا")}
+        />
+        <div className="portraits">
+          {t.joinCards.map(([label, href]) => (
+            <a key={label} className="portrait-card" href={href}>
+              <h3>{label}</h3>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 }

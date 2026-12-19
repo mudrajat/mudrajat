@@ -1,35 +1,79 @@
 "use client";
-import {useEffect, useState} from "react";
-import {useSiteLocale} from "./Locale";
-import {localizedHref, localizedValue, text} from "../content/i18n";
+import { useEffect, useMemo, useState } from "react";
+import { useLocale } from "./Locale";
+import { SearchIconSvg } from "./SocialIcons";
 
-function searchText(item,locale) {
-  return [localizedValue(item,"title",locale),localizedValue(item,"summary",locale),...(item.sections || []).flatMap(section=>[localizedValue(section,"title",locale),localizedValue(section,"body",locale)])].join(" ").toLocaleLowerCase(locale);
-}
+export function SearchContent({ items = [] }) {
+  const { locale, t } = useLocale();
+  const [query, setQuery] = useState("");
 
-export default function SearchContent({records}) {
-  const [locale,locationHref]=useSiteLocale();
-  const [query,setQuery]=useState("");
-  useEffect(()=>setQuery(new URLSearchParams(window.location.search).get("q") || ""),[locationHref]);
-  useEffect(()=>{
-    const timer=setTimeout(()=>{document.title=`${text("search.title",locale)} | ${locale==="en"?"Mudrajat":"مُدرجات"}`;},100);
-    return ()=>clearTimeout(timer);
-  },[locale]);
-  const results=query.trim()?records.filter(({item})=>searchText(item,locale).includes(query.trim().toLocaleLowerCase(locale))):[];
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q") || "";
+    if (q) setQuery(q);
+  }, []);
 
-  return <div className="search-page">
-    <div className="page-head"><h1>{text("search.title",locale)}</h1></div>
-    <form className="search-page-form" role="search" action={localizedHref("/search/",locale)} method="get">
-      <label htmlFor="search-query">{text("search.label",locale)}</label>
-      <div><input id="search-query" type="search" name="q" value={query} onChange={event=>setQuery(event.target.value)} placeholder={text("search.placeholder",locale)} required/>
-        {locale==="en" && <input type="hidden" name="lang" value="en"/>}
-        <button className="btn gold" type="submit">{text("search.submit",locale)}</button></div>
-    </form>
-    {!query ? <p>{text("search.prompt",locale)}</p> : results.length ? <div className="search-results">
-      {results.map(({item,type,href},index)=><a className="search-result" href={localizedHref(href,locale)} key={item.id || item.slug || index}>
-        <span>{text("search.resultType."+type,locale)}</span><h2>{localizedValue(item,"title",locale)}</h2>
-        {localizedValue(item,"summary",locale) && <p>{localizedValue(item,"summary",locale)}</p>}
-      </a>)}
-    </div> : <p role="status">{text("search.empty",locale)}</p>}
-  </div>;
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return items.filter((item) => {
+      const hay = [item.title, item.titleEn, item.summary, item.summaryEn, item.extra]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [query, items]);
+
+  return (
+    <>
+      <div className="page-head">
+        <div className="crumb">
+          <a href="/">{t.homeBreadcrumb}</a> / {t.searchTitle}
+        </div>
+        <h1>{t.searchTitle}</h1>
+      </div>
+
+      <section className="search-page-section">
+        <form
+          className="search-page-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+          }}
+        >
+          <span className="search-modal-icon" aria-hidden="true">
+            <SearchIconSvg />
+          </span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.searchPlaceholder}
+            aria-label={t.searchTitle}
+            autoFocus
+          />
+        </form>
+
+        {!query.trim() ? (
+          <p className="search-hint">{t.searchEmpty}</p>
+        ) : results.length === 0 ? (
+          <p className="search-hint">{t.searchNoResults}</p>
+        ) : (
+          <>
+            <p className="search-count">{t.searchResultsCount(results.length)}</p>
+            <div className="search-page-results">
+              {results.map((item, idx) => (
+                <a className="card search-result-card" key={item.href + idx} href={item.href}>
+                  <span className="search-kind">{t.searchKinds[item.kind] || item.kind}</span>
+                  <h3>{locale === "en" ? item.titleEn : item.title}</h3>
+                  {(locale === "en" ? item.summaryEn : item.summary) && (
+                    <p>{locale === "en" ? item.summaryEn : item.summary}</p>
+                  )}
+                </a>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+    </>
+  );
 }

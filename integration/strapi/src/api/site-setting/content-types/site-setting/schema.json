@@ -18,12 +18,6 @@
       "type": "string",
       "required": true
     },
-    "organizationStatement": {
-      "type": "text"
-    },
-    "organizationStatementEn": {
-      "type": "text"
-    },
     "logo": {
       "type": "media",
       "multiple": false,
@@ -34,22 +28,14 @@
     "footer": {
       "type": "text"
     },
-    "instagramUrl": {
-      "type": "string"
+    "notice": {
+      "type": "text"
     },
-    "facebookUrl": {
-      "type": "string"
+    "imageNote": {
+      "type": "text"
     },
-    "youtubeUrl": {
+    "caption": {
       "type": "string"
-    },
-    "videoSource": {
-      "type": "string"
-    },
-    "gallery": {
-      "type": "component",
-      "repeatable": true,
-      "component": "editorial.gallery-item"
     },
     "values": {
       "type": "component",

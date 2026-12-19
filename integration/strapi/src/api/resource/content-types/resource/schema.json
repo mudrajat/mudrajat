@@ -18,9 +18,6 @@
       "type": "string",
       "required": true
     },
-    "titleEn": {
-      "type": "string"
-    },
     "category": {
       "type": "enumeration",
       "enum": [
@@ -30,9 +27,6 @@
         "tools"
       ],
       "required": true
-    },
-    "categoryEn": {
-      "type": "string"
     },
     "file": {
       "type": "media",
