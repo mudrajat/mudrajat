@@ -5,37 +5,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2bd24609-241c-42eb-a114-4bee4b773e1a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.openai/hosting.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/[...path]/page.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/[...path]/page.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/[...path]/page.jsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/app/globals.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/layout.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/layout.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/not-found.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/not-found.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/page.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/page.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/search/page.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/search/page.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/page.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/search/page.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/BrandLogo.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/BrandLogo.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/ContentRenderer.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ContentRenderer.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/Footer.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Footer.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/Hero.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Hero.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/HomeContent.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/HomeContent.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/Interactions.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Interactions.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/Locale.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Locale.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/MediaShowcase.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/MediaShowcase.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/Motion.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Motion.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/Nav.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Nav.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/SearchContent.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/SearchContent.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/UI.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/UI.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/content/i18n.js" beforeDir="false" afterPath="$PROJECT_DIR$/content/i18n.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/content/local.js" beforeDir="false" afterPath="$PROJECT_DIR$/content/local.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/content/navigation.js" beforeDir="false" afterPath="$PROJECT_DIR$/content/navigation.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/integration/strapi/src/api/article/content-types/article/schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/integration/strapi/src/api/article/content-types/article/schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/integration/strapi/src/api/program/content-types/program/schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/integration/strapi/src/api/program/content-types/program/schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/integration/strapi/src/api/project/content-types/project/schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/integration/strapi/src/api/project/content-types/project/schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/integration/strapi/src/api/resource/content-types/resource/schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/integration/strapi/src/api/resource/content-types/resource/schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/integration/strapi/src/api/site-page/content-types/site-page/schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/integration/strapi/src/api/site-page/content-types/site-page/schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/integration/strapi/src/api/site-setting/content-types/site-setting/schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/integration/strapi/src/api/site-setting/content-types/site-setting/schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/integration/strapi/src/components/editorial/gallery-item.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/integration/strapi/src/components/editorial/section.json" beforeDir="false" afterPath="$PROJECT_DIR$/integration/strapi/src/components/editorial/section.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/content.js" beforeDir="false" afterPath="$PROJECT_DIR$/lib/content.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,10 +40,10 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 0
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 0
+}</component>
   <component name="ProjectId" id="3Nh3lxTgahpUxVvf1H7D2IC54PT" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -58,6 +53,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "main",
     "js.debugger.nextJs.config.created.client": "true",
@@ -68,6 +64,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "npm.Next.js: server-side.executor": "Run",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>
