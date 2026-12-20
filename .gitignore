@@ -4,3 +4,5 @@ out/
 .env*
 !.env.example
 .sites-runtime/
+data/
+public/uploads/
