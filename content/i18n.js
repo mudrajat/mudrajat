@@ -181,3 +181,65 @@ export function pick(item, field, locale = "ar") {
   }
   return item[field] || "";
 }
+
+export const editableUiGroups = [
+  {
+    title: "الواجهة الرئيسية والتذييل",
+    keys: [
+      ["introEyebrow", "العبارة التمهيدية فوق المقدمة"],
+      ["allVideos", "رابط عرض جميع الفيديوهات"],
+      ["allGallery", "رابط عرض معرض الصور"],
+      ["footerEyebrow", "العبارة الصغيرة في التذييل"],
+      ["footerHeading", "العنوان الرئيسي في التذييل"],
+      ["footerCta", "نص زر التواصل في التذييل"],
+      ["followUs", "عنوان حسابات التواصل"],
+      ["backToTop", "زر العودة للأعلى"],
+    ],
+  },
+  {
+    title: "الصفحات والأقسام",
+    keys: [
+      ["homeBreadcrumb", "اسم الرئيسية في مسار التصفح"],
+      ["howWeWork", "عنوان قسم كيف نعمل (صفحة البرامج)"],
+      ["projectsHeading", "عنوان قائمة المشاريع"],
+      ["allFilter", "زر «الكل» في التصفية"],
+      ["galleryAll", "زر «الكل» في معرض الصور"],
+      ["docLabel", "تسمية وثائق المؤسسة"],
+      ["openFile", "نص زر فتح الملف"],
+      ["filePending", "تنبيه عدم توفر ملف بعد"],
+      ["aboutProject", "عنوان بطاقة تفاصيل المشروع"],
+      ["mediaCenter", "عنوان بطاقة تفاصيل الخبر"],
+      ["exploreMore", "زر استكشف المزيد"],
+      ["videoPendingNote", "ملاحظة الفيديو قبل ربط رابط يوتيوب"],
+    ],
+  },
+  {
+    title: "النماذج والتطوع والشراكات",
+    keys: [
+      ["partnerships", "عنوان الشراكات"],
+      ["partnershipsDesc", "وصف الشراكات"],
+      ["volunteering", "عنوان التطوع"],
+      ["volunteeringDesc", "وصف التطوع"],
+      ["formTitleJoin", "عنوان نموذج التطوع"],
+      ["formTitleContact", "عنوان نموذج التواصل"],
+      ["fullName", "حقل الاسم الكامل"],
+      ["email", "حقل البريد الإلكتروني"],
+      ["interestField", "حقل مجال الاهتمام"],
+      ["messageField", "حقل الرسالة"],
+      ["submitPreview", "نص زر الإرسال"],
+    ],
+  },
+  {
+    title: "البحث والصفحة غير الموجودة",
+    keys: [
+      ["searchTitle", "عنوان البحث"],
+      ["searchPlaceholder", "النص التوضيحي في مربع البحث"],
+      ["searchButton", "زر البحث"],
+      ["searchEmpty", "نص البحث الفارغ"],
+      ["searchNoResults", "نص عدم وجود نتائج"],
+      ["notFoundTitle", "عنوان صفحة 404"],
+      ["notFoundDesc", "وصف صفحة 404"],
+      ["backHome", "زر العودة للرئيسية"],
+    ],
+  },
+];
