@@ -1,7 +1,27 @@
 "use client";
 import { useEffect, useState } from "react";
-import { pageNames } from "../content/navigation";
 import { useLocale } from "./Locale";
+
+const LEGACY_SLUGS = new Set([
+  "home",
+  "about",
+  "code-of-conduct",
+  "programs",
+  "projects",
+  "knowledge",
+  "project",
+  "news",
+  "article",
+  "reports",
+  "videos",
+  "gallery",
+  "team",
+  "join",
+  "contact",
+  "faq",
+  "privacy",
+  "search",
+]);
 
 export function Motion() {
   const { t } = useLocale();
@@ -9,7 +29,7 @@ export function Motion() {
 
   useEffect(() => {
     const [old, section] = location.hash.slice(1).split("/");
-    if (location.pathname === "/" && Object.hasOwn(pageNames.ar, old)) {
+    if (location.pathname === "/" && LEGACY_SLUGS.has(old)) {
       const base = old === "home" ? "/" : "/" + old + "/";
       location.replace(
         base +

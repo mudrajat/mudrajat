@@ -2322,3 +2322,138 @@ details[open] p {
     transform: none !important;
   }
 }
+
+
+/* ---------------- Dynamic CMS Blocks & Utilities ---------------- */
+
+.brand-logo-img {
+  display: block;
+  object-fit: contain;
+}
+.brand-logo-img.is-header {
+  height: 36px;
+  width: auto;
+  max-width: 140px;
+}
+.brand-logo-img.is-footer {
+  height: 44px;
+  width: auto;
+  max-width: 180px;
+}
+
+.form-status.is-success {
+  color: #166534;
+  background: #dcfce7;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.form-status.is-error {
+  color: #991b1b;
+  background: #fee2e2;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.block-youtube {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #141210;
+  margin-top: 18px;
+}
+.block-youtube iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.block-cta-wrap {
+  margin-top: 20px;
+}
+.block-cta-panel {
+  background: var(--panel);
+  padding: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.block-caption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.contact-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+  padding: 20px;
+  background: var(--panel);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.contact-meta-item a,
+.contact-meta-item p {
+  display: block;
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+.contact-meta-item a:hover {
+  color: var(--gold-deep);
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  background: linear-gradient(135deg, #252120 0%, #3d3630 100%);
+}
+
+.editor-bar {
+  position: fixed;
+  bottom: 18px;
+  inset-inline-start: 18px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 10px;
+  background: rgba(37, 33, 32, 0.94);
+  color: #f6f0e6;
+  border: 1px solid rgba(248, 216, 133, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+}
+.editor-bar-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+.editor-bar-link {
+  color: #f6f0e6;
+  font-weight: 600;
+  padding-inline: 4px;
+}
+.editor-bar-link:hover {
+  color: var(--gold);
+}
+.editor-bar-btn {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.editor-bar-btn:hover {
+  filter: brightness(0.95);
+}

@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { getPageName, getSections, primaryNav, sectionUrl } from "../content/navigation";
 import { useLocale } from "./Locale";
 import { BrandLogo } from "./BrandLogo";
 import { SearchIconSvg, SocialLinks } from "./SocialIcons";
+import { pick } from "../content/i18n";
+import { firstSegment, isExternal, safeHref } from "../lib/utils";
 
-export function Navigation({ settings, searchIndex = [] }) {
+export function Navigation({ settings, menu = [], searchIndex = [] }) {
   const { locale, toggleLocale, t } = useLocale();
   const root = useRef(null);
   const menuButton = useRef(null);
@@ -26,6 +27,8 @@ export function Navigation({ settings, searchIndex = [] }) {
       news: "reports",
       "code-of-conduct": "about",
     }[page] || page;
+
+  const visibleMenu = useMemo(() => (menu || []).filter((item) => !item.hidden), [menu]);
 
   function closeAll() {
     setMobile(false);
@@ -66,8 +69,8 @@ export function Navigation({ settings, searchIndex = [] }) {
 
   function keyboard(event) {
     if (event.key === "Escape") {
-      if (group) {
-        root.current.querySelector("#toggle-" + group)?.focus();
+      if (group !== null) {
+        root.current?.querySelector("#toggle-" + group)?.focus();
         setGroup(null);
       } else if (mobile) {
         menuButton.current?.focus();
@@ -90,6 +93,15 @@ export function Navigation({ settings, searchIndex = [] }) {
       .slice(0, 8);
   }, [query, searchIndex]);
 
+  function isItemActive(item) {
+    const seg = firstSegment(item.href);
+    if (seg && (seg === page || seg === current)) return true;
+    return (item.children || []).some((child) => {
+      const childSeg = firstSegment(child.href);
+      return childSeg && childSeg === page;
+    });
+  }
+
   return (
     <>
       <a className="skip-link" href="#content">
@@ -97,8 +109,12 @@ export function Navigation({ settings, searchIndex = [] }) {
       </a>
       <header ref={root} onKeyDown={keyboard}>
         <div className="wrap head">
-          <a className="brand" href="/" aria-label={locale === "en" ? settings.organizationEn : settings.organization}>
-            <BrandLogo variant="header" locale={locale} />
+          <a
+            className="brand"
+            href="/"
+            aria-label={locale === "en" ? settings.organizationEn || settings.organization : settings.organization}
+          >
+            <BrandLogo variant="header" locale={locale} settings={settings} />
           </a>
 
           <nav
@@ -109,14 +125,19 @@ export function Navigation({ settings, searchIndex = [] }) {
               if (!e.currentTarget.contains(e.relatedTarget)) setGroup(null);
             }}
           >
-            {primaryNav.map((key) => {
-              const items = getSections(key, locale);
-              const label = getPageName(key, locale);
-              const hasSub = items.length > 0;
+            {visibleMenu.map((item, idx) => {
+              const key = String(idx);
+              const children = (item.children || []).filter((c) => !c.hidden);
+              const hasSub = children.length > 0;
+              const label = pick(item, "label", locale);
+              const href = safeHref(item.href, "/");
+              const openNew = Boolean(item.newTab) || isExternal(href);
+              const active = isItemActive(item);
+
               return (
                 <div
                   className="nav-group"
-                  key={key}
+                  key={key + href}
                   onPointerEnter={(e) => {
                     if (hasSub && e.pointerType === "mouse" && matchMedia("(min-width:961px)").matches) {
                       setGroup(key);
@@ -139,10 +160,12 @@ export function Navigation({ settings, searchIndex = [] }) {
                 >
                   <div className="nav-trigger">
                     <a
-                      href={"/" + key + "/"}
+                      href={href}
+                      target={openNew ? "_blank" : undefined}
+                      rel={openNew ? "noopener noreferrer" : undefined}
                       onClick={closeAll}
-                      className={current === key ? "current" : ""}
-                      aria-current={current === key ? "location" : undefined}
+                      className={active ? "current" : ""}
+                      aria-current={active ? "location" : undefined}
                     >
                       {label}
                     </a>
@@ -160,11 +183,21 @@ export function Navigation({ settings, searchIndex = [] }) {
                   </div>
                   {hasSub && (
                     <div className="sub-panel" id={"submenu-" + key} hidden={group !== key}>
-                      {items.map(([id, title]) => (
-                        <a key={id} href={sectionUrl(key, id)} onClick={closeAll}>
-                          {title}
-                        </a>
-                      ))}
+                      {children.map((child, cIdx) => {
+                        const cHref = safeHref(child.href, "/");
+                        const cNew = Boolean(child.newTab) || isExternal(cHref);
+                        return (
+                          <a
+                            key={cIdx + cHref}
+                            href={cHref}
+                            target={cNew ? "_blank" : undefined}
+                            rel={cNew ? "noopener noreferrer" : undefined}
+                            onClick={closeAll}
+                          >
+                            {pick(child, "label", locale)}
+                          </a>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

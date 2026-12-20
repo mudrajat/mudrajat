@@ -68,7 +68,7 @@ export default function Hero({ settings }) {
             key={i}
             className={"cinema-scene" + (i === index ? " is-active" : "")}
             aria-hidden={i !== index}
-            inert={i !== index ? "" : undefined}
+            inert={i !== index}
           >
             {s.image && (
               <img

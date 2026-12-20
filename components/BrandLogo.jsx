@@ -1,5 +1,6 @@
 "use client";
 import { useId } from "react";
+import { safeSrc } from "../lib/utils";
 
 export function BrandMark({ tone = "dark", className = "" }) {
   const rawId = useId();
@@ -31,24 +32,38 @@ export function BrandMark({ tone = "dark", className = "" }) {
   );
 }
 
-export function BrandLogo({ variant = "header", locale = "ar" }) {
+export function BrandLogo({ variant = "header", locale = "ar", settings = {} }) {
+  const brand =
+    locale === "en"
+      ? settings.brandEn || settings.brand || "Mudrajat"
+      : settings.brand || "مُدرجات";
+  const org =
+    locale === "en"
+      ? settings.organizationEn || settings.organization || "Mudrajat Foundation for Development"
+      : settings.organization || "مؤسسة مُدرجات للتنمية";
+  const customLogo = safeSrc(settings.logoImage);
+
   if (variant === "footer") {
     return (
       <div className="brand-footer-lockup">
-        <BrandMark tone="light" className="brand-mark-footer" />
-        <span className="brand-footer-title">
-          {locale === "en" ? "Mudrajat Foundation for Development" : "مؤسسة مُدرجات للتنمية"}
-        </span>
+        {customLogo ? (
+          <img src={customLogo} alt={org} className="brand-logo-img is-footer" />
+        ) : (
+          <BrandMark tone="light" className="brand-mark-footer" />
+        )}
+        <span className="brand-footer-title">{org}</span>
       </div>
     );
   }
 
   return (
     <span className="brand-header-lockup">
-      <BrandMark tone="dark" className="brand-mark-header" />
-      <span className="brand-wordmark">
-        {locale === "en" ? "Mudrajat" : "مُدرجات"}
-      </span>
+      {customLogo ? (
+        <img src={customLogo} alt={brand} className="brand-logo-img is-header" />
+      ) : (
+        <BrandMark tone="dark" className="brand-mark-header" />
+      )}
+      <span className="brand-wordmark">{brand}</span>
     </span>
   );
 }

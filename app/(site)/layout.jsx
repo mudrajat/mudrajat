@@ -1,0 +1,63 @@
+import "../globals.css";
+import { getMenus, getSearchIndex, getSettings, getUiOverrides } from "../../lib/content";
+import { LocaleProvider } from "../../components/Locale";
+import { Navigation } from "../../components/Nav";
+import { Footer } from "../../components/Footer";
+import { Motion } from "../../components/Motion";
+import { EditorBar } from "../../components/EditorBar";
+
+export async function generateMetadata() {
+  const settings = await getSettings();
+  const brand = settings.brand || "مُدرجات";
+  return {
+    title: {
+      default: settings.seoTitle || "مؤسسة مُدرجات للتنمية | Mudrajat Foundation",
+      template: `%s | ${brand}`,
+    },
+    description:
+      settings.seoDescription ||
+      "مؤسسة مُدرجات للتنمية — نلتقي حول احتياجات المجتمع، ونفتح أبوابًا للتعلّم والعمل والمشاركة في بناء مستقبل أفضل.",
+  };
+}
+
+export default async function SiteLayout({ children }) {
+  const [settings, menus, searchIndex, uiOverrides] = await Promise.all([
+    getSettings(),
+    getMenus(),
+    getSearchIndex(),
+    getUiOverrides(),
+  ]);
+
+  const navSettings = {
+    brand: settings.brand,
+    brandEn: settings.brandEn,
+    organization: settings.organization,
+    organizationEn: settings.organizationEn,
+    logoImage: settings.logoImage || "",
+    socials: settings.socials || [],
+  };
+
+  const footerSettings = {
+    brand: settings.brand,
+    brandEn: settings.brandEn,
+    organization: settings.organization,
+    organizationEn: settings.organizationEn,
+    logoImage: settings.logoImage || "",
+    footer: settings.footer,
+    footerEn: settings.footerEn,
+    footerCtaHref: settings.footerCtaHref || "/contact/",
+    socials: settings.socials || [],
+  };
+
+  return (
+    <LocaleProvider overrides={uiOverrides}>
+      <Navigation settings={navSettings} menu={menus.header || []} searchIndex={searchIndex} />
+      <main id="content" tabIndex="-1">
+        <div className="wrap">{children}</div>
+      </main>
+      <Footer settings={footerSettings} menu={menus.footer || []} />
+      <Motion />
+      <EditorBar />
+    </LocaleProvider>
+  );
+}

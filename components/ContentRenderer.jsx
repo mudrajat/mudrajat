@@ -1,15 +1,28 @@
 "use client";
-import { getSections } from "../content/navigation";
-import { PageHead, SectionLinks, TextSection, Cards, FileRow } from "./UI";
+import { PageHead, SectionLinks, TextSection, Cards, FileRow, BlockRenderer } from "./UI";
 import { ProjectList, PreviewForm } from "./Interactions";
 import { VideoGallery, PhotoGallery } from "./MediaShowcase";
 import { useLocale } from "./Locale";
 import { pick } from "../content/i18n";
+import { isExternal, safeHref } from "../lib/utils";
+
+const ABOUT_KNOWN_KEYS = new Set([
+  "intro",
+  "vision",
+  "mission",
+  "values",
+  "code-of-conduct",
+  "method",
+  "governance",
+]);
 
 export function ContentRenderer({
   page,
   settings,
   detailType,
+  sectionLinks = [],
+  resourceCategories = [],
+  articleCategories = [],
   programs = [],
   projects = [],
   resources = [],
@@ -19,7 +32,45 @@ export function ContentRenderer({
   gallery = [],
 }) {
   const { locale, t } = useLocale();
-  const data = page.sections || [];
+  const data = (page.sections || []).filter((s) => !s.hidden);
+  const collections = { programs, projects, articles, resources, fieldReports, videos, gallery };
+  const template = page.template || page.slug || "default";
+
+  function renderContactDetails() {
+    const email = settings.contactEmail;
+    const phone = settings.contactPhone;
+    const address = pick(settings, "address", locale);
+    const hours = pick(settings, "workingHours", locale);
+    if (!email && !phone && !address && !hours) return null;
+    return (
+      <div className="contact-meta-grid">
+        {email && (
+          <div className="contact-meta-item">
+            <span className="eyebrow">{locale === "en" ? "Email" : "البريد الإلكتروني"}</span>
+            <a href={`mailto:${email}`}>{email}</a>
+          </div>
+        )}
+        {phone && (
+          <div className="contact-meta-item">
+            <span className="eyebrow">{locale === "en" ? "Phone" : "الهاتف"}</span>
+            <a href={`tel:${phone}`} dir="ltr">{phone}</a>
+          </div>
+        )}
+        {address && (
+          <div className="contact-meta-item">
+            <span className="eyebrow">{locale === "en" ? "Address" : "العنوان"}</span>
+            <p>{address}</p>
+          </div>
+        )}
+        {hours && (
+          <div className="contact-meta-item">
+            <span className="eyebrow">{locale === "en" ? "Working Hours" : "ساعات العمل"}</span>
+            <p>{hours}</p>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   function renderBody() {
     if (detailType) {
@@ -38,8 +89,8 @@ export function ContentRenderer({
             <span className="eyebrow">
               {detailType === "project" ? t.aboutProject : t.mediaCenter}
             </span>
-            {data.map((item) => (
-              <TextSection key={item.key} item={item} />
+            {data.map((item, idx) => (
+              <TextSection key={item.key || idx} item={item} />
             ))}
             <a className="btn line" href={detailType === "project" ? "/projects/" : "/news/"}>
               {t.exploreMore}
@@ -49,13 +100,14 @@ export function ContentRenderer({
       );
     }
 
-    switch (page.slug) {
+    switch (template) {
       case "about": {
         const blocks = Object.fromEntries(data.map((s) => [s.key, s]));
+        const extraBlocks = data.filter((s) => !ABOUT_KNOWN_KEYS.has(s.key));
         const governanceReports = resources.filter((r) => r.category === "reports");
         return (
           <>
-            <SectionLinks page="about" />
+            <SectionLinks links={sectionLinks} />
             <TextSection item={blocks.intro} />
             <section className="split">
               <div>
@@ -76,8 +128,8 @@ export function ContentRenderer({
                 {pick(blocks.values, "title", locale) || (locale === "en" ? "Our Values" : "قيمنا")}
               </h2>
               <div className="cards">
-                {(settings.values || []).map((item) => (
-                  <div className="card" key={item.key}>
+                {(settings.values || []).map((item, i) => (
+                  <div className="card" key={item.key || i}>
                     <h3>{pick(item, "title", locale)}</h3>
                     <p>{pick(item, "body", locale)}</p>
                   </div>
@@ -87,7 +139,6 @@ export function ContentRenderer({
             <TextSection item={blocks["code-of-conduct"]} />
             <TextSection item={blocks.method} />
 
-            {/* Full Reports & Transparency / Governance section relocated from Homepage into "Who We Are" */}
             <section className="topic-section governance-about-section">
               <h2 id="governance" tabIndex="-1">
                 {pick(blocks.governance, "title", locale) ||
@@ -97,22 +148,33 @@ export function ContentRenderer({
                 <p className="prose governance-intro">{pick(blocks.governance, "body", locale)}</p>
               )}
               <div className="cards governance-cards">
-                {governanceReports.map((r, i) => (
-                  <div key={i} className="card governance-card">
-                    <span className="num">{t.docLabel}</span>
-                    <h3>{pick(r, "title", locale)}</h3>
-                    <p>{pick(r, "description", locale) || (r.file ? t.viewDocument : t.filePending)}</p>
-                    {r.file ? (
-                      <a href={r.file} className="program-link">
-                        {t.openFile}
-                      </a>
-                    ) : (
-                      <span className="tag">{t.filePending}</span>
-                    )}
-                  </div>
-                ))}
+                {governanceReports.map((r, i) => {
+                  const fileHref = r.file ? safeHref(r.file, "") : "";
+                  return (
+                    <div key={i} className="card governance-card">
+                      <span className="num">{t.docLabel}</span>
+                      <h3>{pick(r, "title", locale)}</h3>
+                      <p>{pick(r, "description", locale) || (fileHref ? t.viewDocument : t.filePending)}</p>
+                      {fileHref ? (
+                        <a
+                          href={fileHref}
+                          className="program-link"
+                          target={isExternal(fileHref) || fileHref.endsWith(".pdf") ? "_blank" : undefined}
+                          rel="noopener noreferrer"
+                        >
+                          {t.openFile}
+                        </a>
+                      ) : (
+                        <span className="tag">{t.filePending}</span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </section>
+            {extraBlocks.map((item, idx) => (
+              <BlockRenderer key={item.key || idx} item={item} collections={collections} pageSlug={page.slug} />
+            ))}
           </>
         );
       }
@@ -120,6 +182,7 @@ export function ContentRenderer({
       case "programs":
         return (
           <>
+            <SectionLinks links={sectionLinks} />
             <section>
               <div className="cards">
                 {programs.map((p) => (
@@ -138,59 +201,69 @@ export function ContentRenderer({
                 ))}
               </div>
             </section>
-            <section className="split">
-              <h2>{t.howWeWork}</h2>
-              <div>
-                {data.map((p, i) => (
-                  <div className="list-row" key={p.key}>
-                    <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                    <h3>{pick(p, "title", locale)}</h3>
-                  </div>
-                ))}
-              </div>
-            </section>
+            {data.length > 0 && (
+              <section className="split">
+                <h2>{t.howWeWork}</h2>
+                <div>
+                  {data.map((p, i) => (
+                    <div className="list-row" key={p.key || i}>
+                      <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                      <h3>{pick(p, "title", locale)}</h3>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
           </>
         );
 
       case "projects":
         return (
           <>
-            <SectionLinks page="projects" />
+            <SectionLinks links={sectionLinks} />
             <section>
               <h2 id="list" tabIndex="-1">
                 {t.projectsHeading}
               </h2>
               <ProjectList items={projects} />
             </section>
+            {data.map((item, idx) => (
+              <BlockRenderer key={item.key || idx} item={item} collections={collections} pageSlug={page.slug} />
+            ))}
           </>
         );
 
       case "knowledge":
       case "news": {
-        const isNews = page.slug === "news";
+        const isNews = template === "news";
         const items = isNews ? articles : resources;
+        const cats = isNews
+          ? articleCategories
+          : resourceCategories.filter((c) => c.key !== "reports");
         return (
           <>
-            <SectionLinks page={page.slug} />
-            {getSections(page.slug, locale)
-              .filter(([key]) => key !== "projects")
-              .map(([key, title]) => {
-                const group = items.filter((item) => item.category === key);
-                return (
-                  <section className="topic-section" key={key}>
-                    <h2 id={key} tabIndex="-1">
-                      {title}
-                    </h2>
-                    {!group.length ? (
-                      <p>{t.emptySection(title)}</p>
-                    ) : isNews ? (
-                      <Cards items={group} kind="article" />
-                    ) : (
-                      group.map((item, i) => <FileRow key={i} item={item} />)
-                    )}
-                  </section>
-                );
-              })}
+            <SectionLinks links={sectionLinks} />
+            {cats.map((cat) => {
+              const title = pick(cat, "title", locale);
+              const group = items.filter((item) => item.category === cat.key);
+              return (
+                <section className="topic-section" key={cat.key}>
+                  <h2 id={cat.key} tabIndex="-1">
+                    {title}
+                  </h2>
+                  {!group.length ? (
+                    <p>{t.emptySection(title)}</p>
+                  ) : isNews ? (
+                    <Cards items={group} kind="article" />
+                  ) : (
+                    group.map((item, i) => <FileRow key={i} item={item} />)
+                  )}
+                </section>
+              );
+            })}
+            {data.map((item, idx) => (
+              <BlockRenderer key={item.key || idx} item={item} collections={collections} pageSlug={page.slug} />
+            ))}
           </>
         );
       }
@@ -199,24 +272,38 @@ export function ContentRenderer({
         const institutional = resources.filter((r) => r.category === "reports");
         return (
           <>
+            <SectionLinks links={sectionLinks} />
             {fieldReports.length > 0 && (
               <section className="topic-section">
                 <div className="cards report-briefs-grid">
-                  {fieldReports.map((item) => (
-                    <article key={item.slug} className="card report-brief-card">
-                      {item.image && (
-                        <img
-                          className="mphoto"
-                          src={item.image}
-                          alt={pick(item, "title", locale)}
-                          loading="lazy"
-                        />
-                      )}
-                      <span className="tag">{pick(item, "period", locale)}</span>
-                      <h3>{pick(item, "title", locale)}</h3>
-                      <p>{pick(item, "summary", locale)}</p>
-                    </article>
-                  ))}
+                  {fieldReports.map((item) => {
+                    const fileHref = item.file ? safeHref(item.file, "") : "";
+                    return (
+                      <article key={item.slug} className="card report-brief-card">
+                        {item.image && (
+                          <img
+                            className="mphoto"
+                            src={item.image}
+                            alt={pick(item, "title", locale)}
+                            loading="lazy"
+                          />
+                        )}
+                        <span className="tag">{pick(item, "period", locale)}</span>
+                        <h3>{pick(item, "title", locale)}</h3>
+                        <p>{pick(item, "summary", locale)}</p>
+                        {fileHref && (
+                          <a
+                            href={fileHref}
+                            className="program-link"
+                            target={isExternal(fileHref) || fileHref.endsWith(".pdf") ? "_blank" : undefined}
+                            rel="noopener noreferrer"
+                          >
+                            {t.openFile}
+                          </a>
+                        )}
+                      </article>
+                    );
+                  })}
                 </div>
               </section>
             )}
@@ -228,34 +315,50 @@ export function ContentRenderer({
                 <p>{t.emptyReports}</p>
               )}
             </section>
+            {data.map((item, idx) => (
+              <BlockRenderer key={item.key || idx} item={item} collections={collections} pageSlug={page.slug} />
+            ))}
           </>
         );
       }
 
       case "videos":
         return (
-          <section>
-            <VideoGallery items={videos} />
-          </section>
+          <>
+            <SectionLinks links={sectionLinks} />
+            <section>
+              <VideoGallery items={videos} />
+            </section>
+            {data.map((item, idx) => (
+              <BlockRenderer key={item.key || idx} item={item} collections={collections} pageSlug={page.slug} />
+            ))}
+          </>
         );
 
       case "gallery":
         return (
-          <section>
-            <PhotoGallery items={gallery} />
-          </section>
+          <>
+            <SectionLinks links={sectionLinks} />
+            <section>
+              <PhotoGallery items={gallery} />
+            </section>
+            {data.map((item, idx) => (
+              <BlockRenderer key={item.key || idx} item={item} collections={collections} pageSlug={page.slug} />
+            ))}
+          </>
         );
 
       case "team":
         return (
           <>
+            <SectionLinks links={sectionLinks} />
             <section>
               <h2>{locale === "en" ? "Foundation Team" : "فريق المؤسسة"}</h2>
               <div className="cards">
                 {data
                   .filter((s) => s.key !== "partners")
-                  .map((s) => (
-                    <div className="card" key={s.key}>
+                  .map((s, idx) => (
+                    <div className="card" key={s.key || idx}>
                       <span className="eyebrow">{pick(s, "title", locale)}</span>
                       <h3>{pick(s, "body", locale)}</h3>
                     </div>
@@ -271,9 +374,10 @@ export function ContentRenderer({
         return (
           <section className="split">
             <div>
-              {data.map((s) => (
-                <TextSection key={s.key} item={s} />
+              {data.map((s, idx) => (
+                <TextSection key={s.key || idx} item={s} />
               ))}
+              {template === "contact" && renderContactDetails()}
               <details>
                 <summary>{t.partnerships}</summary>
                 <p>{t.partnershipsDesc}</p>
@@ -282,17 +386,16 @@ export function ContentRenderer({
                 <summary>{t.volunteering}</summary>
                 <p>{t.volunteeringDesc}</p>
               </details>
-              <p className="notice">{t.formPreviewNotice}</p>
             </div>
-            <PreviewForm join={page.slug === "join"} />
+            <PreviewForm join={template === "join"} pageSlug={page.slug} />
           </section>
         );
 
       case "faq":
         return (
           <section>
-            {data.map((item) => (
-              <details key={item.key}>
+            {data.map((item, idx) => (
+              <details key={item.key || idx}>
                 <summary>{pick(item, "title", locale)}</summary>
                 <p>{pick(item, "body", locale)}</p>
               </details>
@@ -301,7 +404,14 @@ export function ContentRenderer({
         );
 
       default:
-        return data.map((item) => <TextSection key={item.key} item={item} />);
+        return (
+          <>
+            <SectionLinks links={sectionLinks} />
+            {data.map((item, idx) => (
+              <BlockRenderer key={item.key || idx} item={item} collections={collections} pageSlug={page.slug} />
+            ))}
+          </>
+        );
     }
   }
 

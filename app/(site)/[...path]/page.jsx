@@ -1,23 +1,16 @@
 import { notFound } from "next/navigation";
-import { getCollection, getSettings, getPage } from "../../lib/content";
-import { ContentRenderer } from "../../components/ContentRenderer";
+import {
+  getCategories,
+  getCollection,
+  getPage,
+  getSectionLinks,
+  getSettings,
+} from "../../../lib/content";
+import { ContentRenderer } from "../../../components/ContentRenderer";
 import Missing from "../not-found";
 
 export const revalidate = 60;
 const detailTypes = { project: "projects", article: "articles" };
-
-export async function generateStaticParams() {
-  const [pages, projects, articles] = await Promise.all(
-    ["pages", "projects", "articles"].map((name) => getCollection(name))
-  );
-  return [
-    ...pages.filter((p) => p.slug !== "home").map((p) => ({ path: [p.slug] })),
-    ...Object.entries({ project: projects, article: articles }).flatMap(([type, records]) =>
-      records.length ? [{ path: [type] }, ...records.map((r) => ({ path: [type, r.slug] }))] : []
-    ),
-    { path: ["missing"] },
-  ];
-}
 
 async function recordFor(path) {
   const [type, slug] = path;
@@ -37,27 +30,45 @@ export default async function ContentPage({ params }) {
   const { path } = await params;
   if (path.length === 1 && path[0] === "missing") return <Missing />;
 
-  const [page, settings, programs, projects, resources, articles, fieldReports, videos, gallery] =
-    await Promise.all([
-      recordFor(path),
-      getSettings(),
-      getCollection("programs"),
-      getCollection("projects"),
-      getCollection("resources"),
-      getCollection("articles"),
-      getCollection("fieldReports"),
-      getCollection("videos"),
-      getCollection("gallery"),
-    ]);
+  const detailType = Object.hasOwn(detailTypes, path[0]) ? path[0] : null;
+  const [
+    page,
+    settings,
+    sectionLinks,
+    resourceCategories,
+    articleCategories,
+    programs,
+    projects,
+    resources,
+    articles,
+    fieldReports,
+    videos,
+    gallery,
+  ] = await Promise.all([
+    recordFor(path),
+    getSettings(),
+    detailType ? Promise.resolve([]) : getSectionLinks(path[0]),
+    getCategories("resources"),
+    getCategories("articles"),
+    getCollection("programs"),
+    getCollection("projects"),
+    getCollection("resources"),
+    getCollection("articles"),
+    getCollection("fieldReports"),
+    getCollection("videos"),
+    getCollection("gallery"),
+  ]);
 
   if (!page) notFound();
-  const detailType = Object.hasOwn(detailTypes, path[0]) ? path[0] : null;
 
   return (
     <ContentRenderer
       page={page}
       settings={settings}
       detailType={detailType}
+      sectionLinks={sectionLinks}
+      resourceCategories={resourceCategories}
+      articleCategories={articleCategories}
       programs={programs}
       projects={projects}
       resources={resources}

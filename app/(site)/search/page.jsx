@@ -1,5 +1,7 @@
-import { getSearchIndex } from "../../lib/content";
-import { SearchContent } from "../../components/SearchContent";
+import { getSearchIndex } from "../../../lib/content";
+import { SearchContent } from "../../../components/SearchContent";
+
+export const revalidate = 60;
 
 export const metadata = {
   title: "البحث | Search",

@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { ui } from "../content/i18n";
 
 const LocaleContext = createContext({
@@ -12,7 +12,23 @@ const LocaleContext = createContext({
 
 const STORAGE_KEY = "mudrajat-locale";
 
-export function LocaleProvider({ children }) {
+function mergeUi(base, custom) {
+  if (!custom || typeof custom !== "object") return base;
+  const merged = { ...base };
+  for (const [k, v] of Object.entries(custom)) {
+    if (typeof v === "string" && v.trim() !== "") {
+      if (k.startsWith("searchKinds.")) {
+        const sub = k.slice("searchKinds.".length);
+        merged.searchKinds = { ...(merged.searchKinds || {}), [sub]: v };
+      } else {
+        merged[k] = v;
+      }
+    }
+  }
+  return merged;
+}
+
+export function LocaleProvider({ children, overrides = null }) {
   const [locale, setLocaleState] = useState("ar");
 
   useEffect(() => {
@@ -54,7 +70,10 @@ export function LocaleProvider({ children }) {
   }
 
   const dir = locale === "en" ? "ltr" : "rtl";
-  const t = ui[locale] || ui.ar;
+  const t = useMemo(
+    () => mergeUi(ui[locale] || ui.ar, overrides?.[locale]),
+    [locale, overrides]
+  );
 
   return (
     <LocaleContext.Provider value={{ locale, dir, setLocale, toggleLocale, t }}>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "./Locale";
 import { pick } from "../content/i18n";
+import { safeSrc, youtubeEmbed, youtubeThumb } from "../lib/utils";
 
 function PlayIcon() {
   return (
@@ -27,6 +28,11 @@ export function VideoGallery({ items = [], compact = false }) {
 
   if (!visible.length) return null;
 
+  const activeEmbed = active ? youtubeEmbed(active.youtubeUrl || active.videoUrl, true) : null;
+  const activePoster = active
+    ? safeSrc(active.poster) || youtubeThumb(active.youtubeUrl || active.videoUrl)
+    : null;
+
   return (
     <>
       <div className={"video-grid" + (compact ? " is-compact" : "")}>
@@ -34,15 +40,20 @@ export function VideoGallery({ items = [], compact = false }) {
           const title = pick(video, "title", locale);
           const category = pick(video, "category", locale);
           const summary = pick(video, "summary", locale);
+          const poster = safeSrc(video.poster) || youtubeThumb(video.youtubeUrl || video.videoUrl);
           return (
-            <article className="video-card" key={video.id}>
+            <article className="video-card" key={video.id || video.slug}>
               <button
                 type="button"
                 className="video-thumb-btn"
                 onClick={() => setActive(video)}
                 aria-label={`${t.playVideo}: ${title}`}
               >
-                <img src={video.poster} alt={title} loading="lazy" decoding="async" />
+                {poster ? (
+                  <img src={poster} alt={title} loading="lazy" decoding="async" />
+                ) : (
+                  <div className="video-placeholder" aria-hidden="true" />
+                )}
                 <span className="video-overlay" aria-hidden="true" />
                 <span className="video-play-badge" aria-hidden="true">
                   <PlayIcon />
@@ -90,24 +101,21 @@ export function VideoGallery({ items = [], compact = false }) {
             </div>
 
             <div className="video-stage">
-              {active.videoUrl ? (
-                active.videoUrl.includes("youtube.com") || active.videoUrl.includes("vimeo.com") ? (
-                  <iframe
-                    src={active.videoUrl}
-                    title={pick(active, "title", locale)}
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <video src={active.videoUrl} poster={active.poster} controls autoPlay playsInline />
-                )
+              {activeEmbed ? (
+                <iframe
+                  src={activeEmbed}
+                  title={pick(active, "title", locale)}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
               ) : (
                 <div className="video-preview-frame">
-                  <img src={active.poster} alt={pick(active, "title", locale)} />
+                  {activePoster && <img src={activePoster} alt={pick(active, "title", locale)} />}
                   <div className="video-preview-caption">
                     <span className="video-play-pill">
                       <PlayIcon />
-                      <span>{active.duration || "HD"}</span>
+                      <span>{active.duration || "YouTube"}</span>
                     </span>
                     <p>{t.videoPendingNote}</p>
                   </div>
@@ -199,12 +207,12 @@ export function PhotoGallery({ items = [], compact = false }) {
           return (
             <button
               type="button"
-              key={item.id}
+              key={item.id || item.slug || idx}
               className={"gallery-tile" + (idx === 0 && !compact ? " is-featured" : "")}
               onClick={() => setActiveIndex(idx)}
               aria-label={title}
             >
-              <img src={item.image} alt={title} loading="lazy" decoding="async" />
+              {item.image && <img src={item.image} alt={title} loading="lazy" decoding="async" />}
               <span className="gallery-tile-meta">
                 {catLabel && <small>{catLabel}</small>}
                 <strong>{title}</strong>
