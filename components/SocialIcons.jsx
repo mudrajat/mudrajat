@@ -1,5 +1,6 @@
 "use client";
 import { useLocale } from "./Locale";
+import { safeHref } from "../lib/utils";
 
 function SocialIconSvg({ name }) {
   switch (name) {
@@ -55,12 +56,14 @@ export function SocialLinks({ socials = [], className = "" }) {
 
   return (
     <div className={"social-links " + className} aria-label={t.followUs}>
-      {socials.map((item) => {
+      {socials.map((item, idx) => {
+        const href = safeHref(item.href, "");
+        if (!href) return null;
         const label = locale === "en" ? item.labelEn || item.label : item.label;
         return (
           <a
-            key={item.key}
-            href={item.href}
+            key={(item.key || "social") + idx}
+            href={href}
             target="_blank"
             rel="noopener noreferrer"
             className="social-btn"

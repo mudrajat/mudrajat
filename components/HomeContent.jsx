@@ -4,7 +4,7 @@ import { SectionTitle, Cards, BlockRenderer } from "./UI";
 import { VideoGallery, PhotoGallery } from "./MediaShowcase";
 import { useLocale } from "./Locale";
 import { pick } from "../content/i18n";
-import { isExternal, safeHref } from "../lib/utils";
+import { isExternal, safeHref, safeSrc } from "../lib/utils";
 
 export function HomeContent({
   page,
@@ -50,26 +50,29 @@ export function HomeContent({
               titleHref="/programs/"
             />
             <div className="program-rows">
-              {programs.map((p) => (
-                <article className="program-row" key={p.slug}>
-                  {p.image && (
-                    <a href={"/programs/#" + p.slug} className="program-media-link" tabIndex={-1}>
-                      <img
-                        className="mphoto"
-                        src={p.image}
-                        alt={pick(p, "imageAlt", locale) || pick(p, "title", locale)}
-                        loading="lazy"
-                      />
-                    </a>
-                  )}
-                  <div className="program-row-content">
-                    <h3>
-                      <a href={"/programs/#" + p.slug}>{pick(p, "title", locale)}</a>
-                    </h3>
-                    <p>{pick(p, "summary", locale)}</p>
-                  </div>
-                </article>
-              ))}
+              {programs.map((p) => {
+                const pImg = safeSrc(p.image);
+                return (
+                  <article className="program-row" key={p.slug}>
+                    {pImg && (
+                      <a href={"/programs/#" + p.slug} className="program-media-link" tabIndex={-1}>
+                        <img
+                          className="mphoto"
+                          src={pImg}
+                          alt={pick(p, "imageAlt", locale) || pick(p, "title", locale)}
+                          loading="lazy"
+                        />
+                      </a>
+                    )}
+                    <div className="program-row-content">
+                      <h3>
+                        <a href={"/programs/#" + p.slug}>{pick(p, "title", locale)}</a>
+                      </h3>
+                      <p>{pick(p, "summary", locale)}</p>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </section>
         );
@@ -101,10 +104,10 @@ export function HomeContent({
             />
             {featured && (
               <a className="overlap" href={"/project/" + encodeURIComponent(featured.slug) + "/"}>
-                {featured.image && (
+                {safeSrc(featured.image) && (
                   <img
                     className="mphoto"
-                    src={featured.image}
+                    src={safeSrc(featured.image)}
                     alt={pick(featured, "imageAlt", locale) || pick(featured, "title", locale)}
                     loading="lazy"
                   />
@@ -128,21 +131,24 @@ export function HomeContent({
               titleHref="/reports/"
             />
             <div className="cards report-briefs-grid">
-              {fieldReports.slice(0, 3).map((item) => (
-                <a key={item.slug} href="/reports/" className="card report-brief-card">
-                  {item.image && (
-                    <img
-                      className="mphoto"
-                      src={item.image}
-                      alt={pick(item, "title", locale)}
-                      loading="lazy"
-                    />
-                  )}
-                  <span className="tag">{pick(item, "period", locale)}</span>
-                  <h3>{pick(item, "title", locale)}</h3>
-                  <p>{pick(item, "summary", locale)}</p>
-                </a>
-              ))}
+              {fieldReports.slice(0, 3).map((item) => {
+                const reportImg = safeSrc(item.image);
+                return (
+                  <a key={item.slug} href="/reports/" className="card report-brief-card">
+                    {reportImg && (
+                      <img
+                        className="mphoto"
+                        src={reportImg}
+                        alt={pick(item, "title", locale)}
+                        loading="lazy"
+                      />
+                    )}
+                    <span className="tag">{pick(item, "period", locale)}</span>
+                    <h3>{pick(item, "title", locale)}</h3>
+                    <p>{pick(item, "summary", locale)}</p>
+                  </a>
+                );
+              })}
             </div>
           </section>
         );

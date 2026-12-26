@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocale } from "./Locale";
 import { pick } from "../content/i18n";
+import { safeSrc } from "../lib/utils";
 
 export default function Hero({ settings }) {
   const { locale, dir, t } = useLocale();
@@ -63,6 +64,7 @@ export default function Hero({ settings }) {
         const title = pick(s, "title", locale);
         const accent = pick(s, "accent", locale);
         const alt = pick(s, "alt", locale);
+        const slideImg = safeSrc(s.image);
         return (
           <div
             key={i}
@@ -70,10 +72,10 @@ export default function Hero({ settings }) {
             aria-hidden={i !== index}
             inert={i !== index}
           >
-            {s.image && (
+            {slideImg && (
               <img
                 className="cinema-visual"
-                src={s.image}
+                src={slideImg}
                 alt={alt}
                 fetchPriority={i === 0 ? "high" : "auto"}
                 width="1672"

@@ -204,6 +204,7 @@ export function PhotoGallery({ items = [], compact = false }) {
         {visible.map((item, idx) => {
           const title = pick(item, "title", locale);
           const catLabel = pick(item, "categoryLabel", locale);
+          const itemImg = safeSrc(item.image);
           return (
             <button
               type="button"
@@ -212,7 +213,7 @@ export function PhotoGallery({ items = [], compact = false }) {
               onClick={() => setActiveIndex(idx)}
               aria-label={title}
             >
-              {item.image && <img src={item.image} alt={title} loading="lazy" decoding="async" />}
+              {itemImg && <img src={itemImg} alt={title} loading="lazy" decoding="async" />}
               <span className="gallery-tile-meta">
                 {catLabel && <small>{catLabel}</small>}
                 <strong>{title}</strong>
@@ -251,7 +252,9 @@ export function PhotoGallery({ items = [], compact = false }) {
             </div>
 
             <div className="lightbox-stage">
-              <img src={activeItem.image} alt={pick(activeItem, "title", locale)} />
+              {safeSrc(activeItem.image) && (
+                <img src={safeSrc(activeItem.image)} alt={pick(activeItem, "title", locale)} />
+              )}
               {visible.length > 1 && (
                 <div className="lightbox-nav">
                   <button

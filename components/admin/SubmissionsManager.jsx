@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { deleteSubmissionAction, markSubmissionReadAction } from "../../lib/cms/actions";
+import { safeMailto } from "../../lib/utils";
 
 export function SubmissionsManager({ initial = [] }) {
   const router = useRouter();
@@ -71,9 +72,15 @@ export function SubmissionsManager({ initial = [] }) {
                     {item.kind === "join" ? "تطوع وشراكات" : "تواصل"}
                   </span>
                   <strong>{item.name}</strong>
-                  <a href={`mailto:${item.email}`} dir="ltr" className="adm-help" style={{ margin: 0 }}>
-                    {item.email}
-                  </a>
+                  {safeMailto(item.email) ? (
+                    <a href={safeMailto(item.email)} dir="ltr" className="adm-help" style={{ margin: 0 }}>
+                      {item.email}
+                    </a>
+                  ) : (
+                    <span dir="ltr" className="adm-help" style={{ margin: 0 }}>
+                      {item.email}
+                    </span>
+                  )}
                 </div>
                 <div className="adm-list-item-actions">
                   <span className="adm-help" style={{ margin: 0 }} dir="ltr">

@@ -179,7 +179,12 @@ export function BlockRenderer({ item, collections = {}, pageSlug = "" }) {
             {body && <p className="prose">{body}</p>}
             {btnLabel && btnHref && (
               <p className="block-cta-wrap">
-                <a className="btn gold" href={btnHref}>
+                <a
+                  className="btn gold"
+                  href={btnHref}
+                  target={isExternal(btnHref) ? "_blank" : undefined}
+                  rel={isExternal(btnHref) ? "noopener noreferrer" : undefined}
+                >
                   {btnLabel}
                 </a>
               </p>
@@ -310,26 +315,32 @@ export function BlockRenderer({ item, collections = {}, pageSlug = "" }) {
           {colName === "articles" && <Cards items={slice} kind="article" />}
           {colName === "programs" && (
             <div className="cards">
-              {slice.map((p) => (
-                <a className="card program-card" key={p.slug} href={"/programs/#" + p.slug}>
-                  {p.image && <img className="mphoto" src={p.image} alt={pick(p, "title", locale)} loading="lazy" />}
-                  <h3>{pick(p, "title", locale)}</h3>
-                  <p>{pick(p, "summary", locale)}</p>
-                </a>
-              ))}
+              {slice.map((p) => {
+                const pImg = safeSrc(p.image);
+                return (
+                  <a className="card program-card" key={p.slug} href={"/programs/#" + p.slug}>
+                    {pImg && <img className="mphoto" src={pImg} alt={pick(p, "title", locale)} loading="lazy" />}
+                    <h3>{pick(p, "title", locale)}</h3>
+                    <p>{pick(p, "summary", locale)}</p>
+                  </a>
+                );
+              })}
             </div>
           )}
           {colName === "resources" && slice.map((r, i) => <FileRow key={i} item={r} />)}
           {colName === "fieldReports" && (
             <div className="cards report-briefs-grid">
-              {slice.map((r) => (
-                <article key={r.slug} className="card report-brief-card">
-                  {r.image && <img className="mphoto" src={r.image} alt={pick(r, "title", locale)} loading="lazy" />}
-                  {pick(r, "period", locale) && <span className="tag">{pick(r, "period", locale)}</span>}
-                  <h3>{pick(r, "title", locale)}</h3>
-                  <p>{pick(r, "summary", locale)}</p>
-                </article>
-              ))}
+              {slice.map((r) => {
+                const rImg = safeSrc(r.image);
+                return (
+                  <article key={r.slug} className="card report-brief-card">
+                    {rImg && <img className="mphoto" src={rImg} alt={pick(r, "title", locale)} loading="lazy" />}
+                    {pick(r, "period", locale) && <span className="tag">{pick(r, "period", locale)}</span>}
+                    <h3>{pick(r, "title", locale)}</h3>
+                    <p>{pick(r, "summary", locale)}</p>
+                  </article>
+                );
+              })}
             </div>
           )}
           {colName === "videos" && <VideoGallery items={slice} />}

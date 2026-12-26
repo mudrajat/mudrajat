@@ -4,7 +4,7 @@ import { ProjectList, PreviewForm } from "./Interactions";
 import { VideoGallery, PhotoGallery } from "./MediaShowcase";
 import { useLocale } from "./Locale";
 import { pick } from "../content/i18n";
-import { isExternal, safeHref } from "../lib/utils";
+import { isExternal, safeHref, safeMailto, safeSrc, safeTel } from "../lib/utils";
 
 const ABOUT_KNOWN_KEYS = new Set([
   "intro",
@@ -38,7 +38,9 @@ export function ContentRenderer({
 
   function renderContactDetails() {
     const email = settings.contactEmail;
+    const emailHref = safeMailto(email);
     const phone = settings.contactPhone;
+    const phoneHref = safeTel(phone);
     const address = pick(settings, "address", locale);
     const hours = pick(settings, "workingHours", locale);
     if (!email && !phone && !address && !hours) return null;
@@ -47,13 +49,19 @@ export function ContentRenderer({
         {email && (
           <div className="contact-meta-item">
             <span className="eyebrow">{locale === "en" ? "Email" : "البريد الإلكتروني"}</span>
-            <a href={`mailto:${email}`}>{email}</a>
+            {emailHref ? <a href={emailHref}>{email}</a> : <span>{email}</span>}
           </div>
         )}
         {phone && (
           <div className="contact-meta-item">
             <span className="eyebrow">{locale === "en" ? "Phone" : "الهاتف"}</span>
-            <a href={`tel:${phone}`} dir="ltr">{phone}</a>
+            {phoneHref ? (
+              <a href={phoneHref} dir="ltr">
+                {phone}
+              </a>
+            ) : (
+              <span dir="ltr">{phone}</span>
+            )}
           </div>
         )}
         {address && (
@@ -74,13 +82,14 @@ export function ContentRenderer({
 
   function renderBody() {
     if (detailType) {
+      const detailImg = safeSrc(page.image);
       return (
         <section className="split">
           <div>
-            {page.image && (
+            {detailImg && (
               <img
                 className="photo-art"
-                src={page.image}
+                src={detailImg}
                 alt={pick(page, "imageAlt", locale) || pick(page, "title", locale)}
               />
             )}
@@ -115,10 +124,10 @@ export function ContentRenderer({
                   <TextSection item={blocks[key]} key={key} />
                 ))}
               </div>
-              {settings.slides?.[0]?.image && (
+              {safeSrc(settings.slides?.[0]?.image) && (
                 <img
                   className="photo-art"
-                  src={settings.slides[0].image}
+                  src={safeSrc(settings.slides[0].image)}
                   alt={pick(settings.slides[0], "alt", locale)}
                 />
               )}
@@ -185,20 +194,23 @@ export function ContentRenderer({
             <SectionLinks links={sectionLinks} />
             <section>
               <div className="cards">
-                {programs.map((p) => (
-                  <a className="card program-card" id={p.slug} key={p.slug} href="/projects/">
-                    {p.image && (
-                      <img
-                        className="mphoto"
-                        src={p.image}
-                        alt={pick(p, "imageAlt", locale) || pick(p, "title", locale)}
-                        loading="lazy"
-                      />
-                    )}
-                    <h3>{pick(p, "title", locale)}</h3>
-                    <p>{pick(p, "summary", locale)}</p>
-                  </a>
-                ))}
+                {programs.map((p) => {
+                  const pImg = safeSrc(p.image);
+                  return (
+                    <a className="card program-card" id={p.slug} key={p.slug} href="/projects/">
+                      {pImg && (
+                        <img
+                          className="mphoto"
+                          src={pImg}
+                          alt={pick(p, "imageAlt", locale) || pick(p, "title", locale)}
+                          loading="lazy"
+                        />
+                      )}
+                      <h3>{pick(p, "title", locale)}</h3>
+                      <p>{pick(p, "summary", locale)}</p>
+                    </a>
+                  );
+                })}
               </div>
             </section>
             {data.length > 0 && (
@@ -278,12 +290,13 @@ export function ContentRenderer({
                 <div className="cards report-briefs-grid">
                   {fieldReports.map((item) => {
                     const fileHref = item.file ? safeHref(item.file, "") : "";
+                    const reportImg = safeSrc(item.image);
                     return (
                       <article key={item.slug} className="card report-brief-card">
-                        {item.image && (
+                        {reportImg && (
                           <img
                             className="mphoto"
-                            src={item.image}
+                            src={reportImg}
                             alt={pick(item, "title", locale)}
                             loading="lazy"
                           />
