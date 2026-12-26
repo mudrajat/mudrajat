@@ -12,17 +12,25 @@ const LocaleContext = createContext({
 
 const STORAGE_KEY = "mudrajat-locale";
 
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 function mergeUi(base, custom) {
   if (!custom || typeof custom !== "object") return base;
   const merged = { ...base };
   for (const [k, v] of Object.entries(custom)) {
-    if (typeof v === "string" && v.trim() !== "") {
-      if (k.startsWith("searchKinds.")) {
-        const sub = k.slice("searchKinds.".length);
+    if (FORBIDDEN_KEYS.has(k) || typeof v !== "string" || v.trim() === "") continue;
+    if (k.startsWith("searchKinds.")) {
+      const sub = k.slice("searchKinds.".length);
+      if (
+        !FORBIDDEN_KEYS.has(sub) &&
+        base.searchKinds &&
+        Object.hasOwn(base.searchKinds, sub) &&
+        typeof base.searchKinds[sub] === "string"
+      ) {
         merged.searchKinds = { ...(merged.searchKinds || {}), [sub]: v };
-      } else {
-        merged[k] = v;
       }
+    } else if (Object.hasOwn(base, k) && typeof base[k] === "string") {
+      merged[k] = v;
     }
   }
   return merged;
