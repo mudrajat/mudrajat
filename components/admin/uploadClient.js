@@ -11,6 +11,9 @@ export async function uploadMediaFile(file, config) {
   if (file.type?.startsWith("video/")) {
     throw new Error("لا يتم رفع ملفات فيديو للموقع. أضف الفيديوهات عبر روابط يوتيوب فقط.");
   }
+  if (file.type === "image/svg+xml" || /\.svg$/i.test(file.name || "")) {
+    throw new Error("ملفات SVG غير مدعومة لأسباب أمنية. يرجى رفع صور PNG أو JPEG أو WebP أو AVIF.");
+  }
 
   const provider = config?.provider;
   if (!provider || provider === "none") {
@@ -29,17 +32,22 @@ export async function uploadMediaFile(file, config) {
   }
 
   if (provider === "cloudinary") {
-    const sigRes = await fetch("/api/media/cloudinary/", { method: "POST" });
+    const resourceType = file.type?.startsWith("image/") ? "image" : "raw";
+    const sigRes = await fetch("/api/media/cloudinary/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ resourceType }),
+    });
     const sig = await sigRes.json().catch(() => ({}));
     if (!sigRes.ok) throw new Error(sig.error || "تعذّر توقيع طلب Cloudinary.");
 
-    const resourceType = file.type?.startsWith("image/") ? "image" : "raw";
     const fd = new FormData();
     fd.append("file", file);
     fd.append("api_key", sig.apiKey);
     fd.append("timestamp", String(sig.timestamp));
     fd.append("signature", sig.signature);
     fd.append("folder", sig.folder);
+    if (sig.allowedFormats) fd.append("allowed_formats", sig.allowedFormats);
 
     const cloudRes = await fetch(
       `https://api.cloudinary.com/v1_1/${sig.cloudName}/${resourceType}/upload`,

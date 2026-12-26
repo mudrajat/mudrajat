@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { uploadMediaFile } from "./uploadClient";
+import { safeHref, safeSrc } from "../../lib/utils";
 
 const BUILTIN_IMAGES = [
   "/assets/community-terraces.jpg",
@@ -67,8 +68,10 @@ export function MediaPicker({ value, onChange, accept = "image", label = "اخت
 
   const isImage = accept === "image";
   const acceptAttr = isImage
-    ? "image/jpeg,image/png,image/webp,image/gif,image/avif,image/svg+xml"
-    : ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,image/*";
+    ? "image/jpeg,image/png,image/webp,image/gif,image/avif"
+    : ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,image/jpeg,image/png,image/webp,image/gif,image/avif";
+  const safePreviewSrc = safeSrc(value);
+  const safeFileHref = safeHref(value, "");
 
   return (
     <div>
@@ -91,14 +94,14 @@ export function MediaPicker({ value, onChange, accept = "image", label = "اخت
         )}
       </div>
 
-      {value && isImage && (
+      {safePreviewSrc && isImage && (
         <div className="adm-media-thumb">
-          <img src={value} alt="" />
+          <img src={safePreviewSrc} alt="" />
         </div>
       )}
-      {value && !isImage && (
+      {safeFileHref && !isImage && (
         <p className="adm-help">
-          <a href={value} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
+          <a href={safeFileHref} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
             فتح الملف الحالي ↗
           </a>
         </p>
@@ -150,9 +153,12 @@ export function MediaPicker({ value, onChange, accept = "image", label = "اخت
                       <p className="adm-label">الملفات المرفوعة</p>
                       <div className="adm-media-grid" style={{ marginBottom: 20 }}>
                         {items
-                          .filter((m) => (isImage ? m.mime?.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif|svg|avif)$/i.test(m.url) : true))
+                          .filter((m) => (isImage ? m.mime?.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif|avif)$/i.test(m.url) : true))
                           .map((m) => {
-                            const imgPreview = m.mime?.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif|svg|avif)$/i.test(m.url);
+                            const safeItemSrc = safeSrc(m.url);
+                            const imgPreview =
+                              Boolean(safeItemSrc) &&
+                              (m.mime?.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif|avif)$/i.test(m.url));
                             return (
                               <button
                                 key={m.id}
@@ -165,7 +171,7 @@ export function MediaPicker({ value, onChange, accept = "image", label = "اخت
                                 }}
                               >
                                 <div className="adm-media-card-preview">
-                                  {imgPreview ? <img src={m.url} alt={m.name || ""} /> : <strong>📄 ملف</strong>}
+                                  {imgPreview ? <img src={safeItemSrc} alt={m.name || ""} /> : <strong>📄 ملف</strong>}
                                 </div>
                                 <div className="adm-media-card-meta">
                                   <span className="adm-media-card-name">{m.name || m.url}</span>

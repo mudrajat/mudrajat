@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { uploadMediaFile } from "./uploadClient";
+import { safeSrc } from "../../lib/utils";
 
 export function MediaManager({ initialItems = [], config }) {
   const [items, setItems] = useState(initialItems);
@@ -108,7 +109,7 @@ export function MediaManager({ initialItems = [], config }) {
             <input
               type="file"
               multiple
-              accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+              accept="image/jpeg,image/png,image/webp,image/gif,image/avif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
               onChange={onUpload}
               hidden
               disabled={uploading}
@@ -151,12 +152,14 @@ export function MediaManager({ initialItems = [], config }) {
         ) : (
           <div className="adm-media-grid">
             {items.map((item) => {
+              const safeUrl = safeSrc(item.url);
               const isImg =
-                item.mime?.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif|svg|avif)$/i.test(item.url);
+                Boolean(safeUrl) &&
+                (item.mime?.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif|avif)$/i.test(item.url));
               return (
                 <div className="adm-media-card" key={item.id}>
                   <div className="adm-media-card-preview">
-                    {isImg ? <img src={item.url} alt={item.name || ""} /> : <strong>📄 مستند</strong>}
+                    {isImg ? <img src={safeUrl} alt={item.name || ""} /> : <strong>📄 مستند</strong>}
                   </div>
                   <div className="adm-media-card-meta">
                     <span className="adm-media-card-name" title={item.name || item.url}>
