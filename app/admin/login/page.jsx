@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { countUsers, getCurrentUser } from "../../../lib/auth";
 import { isDatabaseConfigured } from "../../../lib/cms/db";
+import { safeAdminRedirect } from "../../../lib/security";
 import { LoginForm } from "../../../components/admin/AuthForms";
 import { DbSetupNotice } from "../../../components/admin/DbSetupNotice";
 
@@ -13,6 +14,6 @@ export default async function AdminLoginPage({ searchParams }) {
   if (user) redirect("/admin/");
 
   const sp = await searchParams;
-  const nextPath = typeof sp?.next === "string" && sp.next.startsWith("/admin") ? sp.next : "/admin/";
+  const nextPath = safeAdminRedirect(sp?.next, "/admin/");
   return <LoginForm nextPath={nextPath} />;
 }

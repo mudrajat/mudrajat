@@ -16,7 +16,9 @@ export function proxy(request) {
     const isPublicAdmin = PUBLIC_ADMIN.some((p) => normalized === p || normalized.startsWith(p + "/"));
     if (!isPublicAdmin && !request.cookies.has(SESSION_COOKIE)) {
       const loginUrl = new URL("/admin/login/", request.url);
-      loginUrl.searchParams.set("next", pathname);
+      if (!pathname.startsWith("//") && !pathname.includes("\\")) {
+        loginUrl.searchParams.set("next", pathname);
+      }
       return NextResponse.redirect(loginUrl);
     }
   }

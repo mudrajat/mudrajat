@@ -30,7 +30,7 @@ export function DbSetupNotice() {
             <ul style={{ marginTop: 6, direction: "ltr", textAlign: "left" }}>
               <li><code>DATABASE_URL</code> (يبدأ بـ <code>libsql://...</code>)</li>
               <li><code>DATABASE_AUTH_TOKEN</code></li>
-              <li><code>ADMIN_SETUP_TOKEN</code> (اختياري وموصى به لحماية إنشاء أول مدير)</li>
+              <li><code>ADMIN_SETUP_TOKEN</code> (مطلوب على الاستضافة السحابية — 16 حرفًا عشوائيًا على الأقل لحماية إنشاء أول مدير)</li>
             </ul>
           </li>
           <li>

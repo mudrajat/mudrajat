@@ -108,3 +108,32 @@ export function SetupForm({ requiresToken = false }) {
     </div>
   );
 }
+
+export function SetupTokenRequiredNotice({ minLength = 16 }) {
+  return (
+    <div className="adm-auth-page">
+      <div className="adm-auth-card" style={{ maxWidth: 540 }}>
+        <div className="adm-auth-brand">
+          <BrandMark tone="dark" />
+          <div>
+            <strong>مؤسسة مُدرجات للتنمية</strong>
+            <div className="adm-help" style={{ margin: 0 }}>
+              حماية الإعداد الأولي على الاستضافة السحابية
+            </div>
+          </div>
+        </div>
+        <h1>مطلوب ضبط رمز الإعداد السري</h1>
+        <p className="adm-auth-sub">
+          لحماية لوحة التحكم من استحواذ أي زائر على حساب المدير الأول قبل تفعيله، يجب ضبط متغير البيئة{" "}
+          <code>ADMIN_SETUP_TOKEN</code> (بطول {minLength} حرفًا عشوائيًا على الأقل) في إعدادات الاستضافة ثم إعادة النشر.
+        </p>
+        <div className="adm-alert info" dir="ltr" style={{ fontSize: 13 }}>
+          ADMIN_SETUP_TOKEN=&lt;random-token-at-least-{minLength}-chars&gt;
+        </div>
+        <a href="/" className="adm-btn primary" style={{ width: "100%" }}>
+          العودة إلى الموقع الرئيسي
+        </a>
+      </div>
+    </div>
+  );
+}
