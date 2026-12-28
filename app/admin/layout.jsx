@@ -1,7 +1,7 @@
 import "./admin.css";
 
 export const metadata = {
-  title: "لوحة التحكم | مُدرجات",
+  title: "لوحة التحكم | مُدرجات للتنمية",
   robots: { index: false, follow: false },
 };
 

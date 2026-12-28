@@ -8,15 +8,15 @@ import { EditorBar } from "../../components/EditorBar";
 
 export async function generateMetadata() {
   const settings = await getSettings();
-  const brand = settings.brand || "مُدرجات";
+  const brand = settings.brand || "مُدرجات للتنمية";
   return {
     title: {
-      default: settings.seoTitle || "مؤسسة مُدرجات للتنمية | Mudrajat Foundation",
+      default: settings.seoTitle || "مؤسسة مُدرجات للتنمية | Mudarajat Development Foundation",
       template: `%s | ${brand}`,
     },
     description:
       settings.seoDescription ||
-      "مؤسسة مُدرجات للتنمية — نلتقي حول احتياجات المجتمع، ونفتح أبوابًا للتعلّم والعمل والمشاركة في بناء مستقبل أفضل.",
+      "مؤسسة مُدرجات للتنمية — مؤسسة تنموية يمنية غير ربحية ومستقلة تسعى للإسهام في التغيير الإيجابي عبر تنمية مستدامة تقودها مجتمعات مُمكّنة ومؤسسات فاعلة.",
   };
 }
 

@@ -35,11 +35,11 @@ export function BrandMark({ tone = "dark", className = "" }) {
 export function BrandLogo({ variant = "header", locale = "ar", settings = {} }) {
   const brand =
     locale === "en"
-      ? settings.brandEn || settings.brand || "Mudrajat"
-      : settings.brand || "مُدرجات";
+      ? settings.brandEn || settings.brand || "Mudrajat Development"
+      : settings.brand || "مُدرجات للتنمية";
   const org =
     locale === "en"
-      ? settings.organizationEn || settings.organization || "Mudrajat Foundation for Development"
+      ? settings.organizationEn || settings.organization || "Mudarajat Development Foundation"
       : settings.organization || "مؤسسة مُدرجات للتنمية";
   const customLogo = safeSrc(settings.logoImage);
 

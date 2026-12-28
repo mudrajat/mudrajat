@@ -378,15 +378,15 @@ export const pages = [
 ];
 
 export const settings = {
-  brand: "مُدرجات",
-  brandEn: "Mudrajat",
+  brand: "مُدرجات للتنمية",
+  brandEn: "Mudrajat Development",
   organization: "مؤسسة مُدرجات للتنمية",
-  organizationEn: "Mudrajat Foundation for Development",
+  organizationEn: "Mudarajat Development Foundation",
   logo: "/assets/logo.png",
   heroStatement:
-    "مؤسسة مُدرجات للتنمية، نلتقي حول احتياجات المجتمع، ونفتح أبوابًا للتعلّم والعمل والمشاركة في بناء مستقبل أفضل.",
+    "مؤسسة مُدرجات للتنمية — تنمية مستدامة تقودها مجتمعات مُمكّنة ومؤسسات فاعلة.",
   heroStatementEn:
-    "Mudrajat Foundation for Development — we come together around community needs, opening doors to learning, livelihoods, and shared participation in building a better future.",
+    "Mudarajat Development Foundation — sustainable development led by empowered communities and effective institutions.",
   footer: "مساحة للعمل المشترك، وفرص تنمو مع الإنسان والمجتمع.",
   footerEn: "A shared space for collective action and opportunities that grow with people and communities.",
   socials: [
@@ -704,8 +704,8 @@ export const fieldReports = [
 export const videos = [
   {
     id: "mudrajat-story",
-    title: "مُدرجات: خطوات تُبنى عليها خطوات",
-    titleEn: "Mudrajat: Steps That Build a Future",
+    title: "مُدرجات للتنمية: خطوات تُبنى عليها خطوات",
+    titleEn: "Mudrajat Development: Steps That Build a Future",
     category: "تعريفي",
     categoryEn: "Overview",
     duration: "02:45",
