@@ -1,7 +1,7 @@
 export const pageNames = {
   ar: {
     home: "الرئيسية",
-    about: "من نحن؟",
+    about: "من نحن",
     "code-of-conduct": "مدونة السلوك",
     programs: "برامجنا",
     projects: "مشاريعنا",
@@ -50,10 +50,12 @@ export const sections = {
     ["intro", { ar: "التعريف بالمؤسسة", en: "About the Foundation" }],
     ["vision", { ar: "رؤيتنا", en: "Our Vision" }],
     ["mission", { ar: "رسالتنا", en: "Our Mission" }],
-    ["values", { ar: "قيمنا", en: "Our Values" }],
+    ["philosophy", { ar: "فلسفتنا التنموية", en: "Our Development Philosophy" }],
+    ["priorities", { ar: "أولوياتنا التنموية", en: "Our Development Priorities" }],
+    ["method", { ar: "نهجنا التنموي", en: "Our Development Approach" }],
     ["code-of-conduct", { ar: "مدونة السلوك", en: "Code of Conduct" }],
-    ["method", { ar: "منهجيتنا", en: "Our Methodology" }],
-    ["governance", { ar: "التقارير والشفافية", en: "Reports & Transparency" }],
+    ["governance", { ar: "الحوكمة والشفافية", en: "Governance & Transparency" }],
+    ["team", { ar: "فريقنا", en: "Our Team" }],
   ],
   programs: [
     ["learning", { ar: "التعليم وبناء القدرات", en: "Education & Capacity Building" }],

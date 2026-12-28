@@ -42,9 +42,9 @@ export const pages = [
       section(
         "intro",
         "التنمية تبدأ بالإنسان.\nوتكبر بالعمل المشترك.",
-        "نعمل بالشراكة مع المجتمعات المحلية لتطوير المهارات، ودعم المبادرات المستدامة، وبناء مساحات عملية للتعلّم والتأثير الإيجابي.",
+        "نسهم في تحسين حياة الأفراد والمجتمعات، ونُولي أولوية لدعم الفئات الأكثر تأثراً بالفقر والتهميش والنزاعات وتعزيز أطر حمايتها، ونعمل على تأهيل الكوادر المحلية وبناء قدرات المؤسسات، وتوظيف المعرفة والتكنولوجيا والشراكات لتمكين المجتمعات من ابتكار حلول مستدامة تعالج مشكلاتها من جذورها.",
         "Development begins with people.\nAnd grows through shared action.",
-        "We work in partnership with local communities to strengthen skills, support sustainable initiatives, and build practical spaces for learning and lasting impact."
+        "We contribute to improving the lives of individuals and communities, giving priority to supporting the groups most affected by poverty, marginalization, and conflict while strengthening their protection frameworks. We work to train local personnel, build institutional capacities, and harness knowledge, technology, and partnerships to empower communities to innovate sustainable solutions that address their challenges at the root."
       ),
       section("programs", "برامجنا", "", "Our Programs", ""),
       section("values", "قيم تقود العمل", "", "Values Guiding Our Work", ""),
@@ -86,56 +86,191 @@ export const pages = [
 
   page(
     "about",
-    "من نحن؟",
+    "من نحن",
     "مؤسسة مُدرجات للتنمية",
     [
       section(
         "intro",
         "التعريف بالمؤسسة",
-        "مُدرجات مؤسسة مجتمع مدني محلية تنموية، نلتقي حول احتياجات المجتمع، ونفتح أبوابًا للتعلّم والعمل والمشاركة في بناء مستقبل أفضل.",
+        `مؤسسة مدرجات للتنمية، هي مؤسسة تنموية يمنية غير ربحية، مُستقلة، تسعى للعمل من أجل الإسهام في التغيير الإيجابي لحياة ملايين الأشخاص من الفئات الفقيرة والهشة والضعيفة، ومن ضحايا النزاعات المسلحة وحالات الإضطرابات وعدم الإستقرار وإنهيار أطر الحماية القانونية والمجتمعية، والعمل الإستراتيجي والتراكمي، على معالجة أسباب نشوء تلك الأوضاع، وأسباب استمراريتها، من خلال الإسهام في إيجاد مسارات مؤسسية خلاقة، تركز على الإستثمار طويل الأجل، في تأهيل وبناء قدرات أجيال جديدة من الكوادر المحلية المحترفة، وزيادة معارفهم، وتعزيز دورهم، لتمكينهم من منهجيات طرح الأسئلة الدقيقة حول مختلف الإشكاليات التي تواجه مجتمعاتهم، ومن معرفة وفهم كافة الحقائق المتصلة بواقعهم، والمشاركة في ابتكار حلول فعالة للقضاء على المشكلات التي تقوض حياتهم، وفي كافة مسارات العمل على إنجاز تلك الحلول، عبر بُنى مؤسسية، مُتخصصة، قوية ومتماسكة، تعمل طبقاً لأفضل مباديء ومعايير الحوكمة والإدارة الجيدة.
+
+وفي عملها الهادف إلى خدمة قضايا الملايين من الفئات المهمشة والضعيفة وضحايا النزاعات المسلحة، تركز مؤسسة مدرجات، بدرجة رئيسية، على جُملة من الأولويات، أهمها: مسائل البناء المؤسسي والحوكمة والإدارة الجيدة، وعلى الشفافية ومكافحة الفساد والمساءلة، وعلى التعليم، وبناء القدرات، وعلى تعزيز سيادة القانون والعدالة وحقوق الإنسان وأطر الحماية، وعلى الإعلام المستقل ووسائل المعرفة والوعي، وعلى قضايا البيئة والطاقة النظيفة، وعلى التحول الرقمي والتكنولوجيا.
+
+ومن أجل ضمان استدامة أثر تدخلاتها، تسعى مؤسسة مدرجات، إلى الإستفادة القصوى من الخبرات والمعارف الدولية المتراكمة في مجالات مكافحة الفقر وحل النزاعات وبناء السلام وتحقيق التنمية المستدامة، ومن كافة الموارد والشراكات العالمية المتاحة للعمل عليها، بالتوازي مع تعزيز وتوطين الملكية المجتمعية المحلية، المؤسسية والبرامجية والفردية.
+
+وتستلهم مؤسسة مدرجات، إسمها، من إرث اليمنيين القدامى، نساءً ورجالاً، اللذين سعوا في طريق صعب، وتحدٍ بدا فيه استخراج الحبوب من قلب الصخر أمراً بالغ الاستحالة، فعملوا على تطويع الجبال الوعرة للزراعة، وقدموها بذلك الشكل الهندسي المبهر، لذلك، فالمدرجات الزراعية التي تتميز بها مختلف مناطق اليمن، ليست مجرد أثر تاريخي عابر، بل هي رسالة لملايين اليمنيات واليمنيين، بأن إرادة الإنسان ليست قادرة على تجاوز التحديات والصعوبات والإشكاليات، وحلها، وحسب، بل أبعد من ذلك، قادرة على تحويلها إلى فرص للتنمية والإزدهار.`,
         "About the Foundation",
-        "Mudrajat is a local civil society development foundation. We come together around community needs, opening doors to learning, livelihoods, and shared participation in building a better future."
+        `Madrajat Development Foundation is an independent, non-profit Yemeni development organization that seeks to contribute to positive change in the lives of millions of people from poor, vulnerable, and marginalized groups, as well as victims of armed conflicts, situations of unrest and instability, and the collapse of legal and social protection frameworks. It engages in strategic and cumulative work to address the root causes of these conditions, and the reasons for their persistence, by contributing to the creation of innovative institutional approaches that focus on long-term investment in the training and capacity-building of new generations of professional local personnel, expanding their knowledge, and strengthening their role, to enable them to ask precise questions about the various issues facing their communities, to know and understand all the facts related to their reality, and to participate in devising effective solutions to eliminate the problems that undermine their lives, and in all stages of implementing those solutions, through specialized, strong, and cohesive institutional structures that operate in accordance with the best principles and standards of good governance and management.
+
+In its work aimed at serving the causes of millions of marginalized and vulnerable groups and victims of armed conflict, the Madarajat Foundation focuses primarily on a set of priorities, the most important of which are: institutional development, governance, and good management; transparency, anti-corruption, and accountability; education and capacity building; strengthening the rule of law, justice, human rights, and protection frameworks; independent media and means of knowledge and awareness; environmental issues and clean energy; and digital transformation and technology.
+
+To ensure the sustainability of its impact, the Madarajat Foundation seeks to make the most of accumulated international expertise and knowledge in the fields of poverty alleviation, conflict resolution, peacebuilding, and sustainable development, as well as all available global resources and partnerships to advance these goals, while simultaneously strengthening and localizing community ownership at the local, institutional, programmatic, and individual levels.
+
+The Madrajat Foundation draws its name from the legacy of the ancient Yemenis—both women and men—who embarked on a difficult journey, a challenge in which extracting grain from the heart of the rock seemed utterly impossible. They worked to tame the rugged mountains for agriculture, shaping them into this dazzling geometric form. Therefore, the agricultural terraces that characterize various regions of Yemen are not merely a fleeting historical relic; rather, they are a message to millions of Yemenis—both men and women—that human will is not only capable of overcoming challenges, difficulties, and problems and resolving them, but goes even further: it is capable of transforming them into opportunities for development and prosperity.`
       ),
       section(
         "vision",
         "رؤيتنا",
-        "مجتمع قادر على المشاركة في تنميته، يمتلك فرص التعلّم والعمل.",
+        "تنمية مستدامة تقودها مجتمعات مُمكّنة ومؤسسات فاعلة.",
         "Our Vision",
-        "An empowered community capable of participating in its own development, with equitable opportunities for learning and dignified work."
+        "Sustainable development led by empowered communities and effective institutions."
       ),
       section(
         "mission",
         "رسالتنا",
-        "دعم القدرات والمبادرات المحلية من خلال التعاون والمشاركة.",
+        "نسهم في تحسين حياة الأفراد والمجتمعات، ونُولي أولوية لدعم الفئات الأكثر تأثراً بالفقر والتهميش والنزاعات وتعزيز أطر حمايتها، ونعمل على تأهيل الكوادر المحلية وبناء قدرات المؤسسات، وتوظيف المعرفة والتكنولوجيا والشراكات لتمكين المجتمعات من ابتكار حلول مستدامة تعالج مشكلاتها من جذورها.",
         "Our Mission",
-        "Supporting local capacities and community-led initiatives through collaboration, shared learning, and active participation."
+        "We contribute to improving the lives of individuals and communities, giving priority to supporting the groups most affected by poverty, marginalization, and conflict and strengthening their protection frameworks. We work to train local personnel, build institutional capacities, and harness knowledge, technology, and partnerships to empower communities to innovate sustainable solutions that address their challenges at the root."
       ),
-      section("values", "قيمنا", "", "Our Values", ""),
+      section("values", "المبادئ والقيم", "", "Principles and Values", ""),
       section(
         "code-of-conduct",
         "مدونة السلوك",
-        "يلتزم جميع أعضاء فريق مُدرجات والمتطوعين والشركاء بأعلى معايير النزاهة والاحترام وعدم التمييز وحماية كرامة المشاركين، وضمان بيئة آمنة وشفافة في جميع الأنشطة والمبادرات الميدانية.",
+        `تشكل مدونة سلوك مؤسسة مُدرجات للتنمية، إطاراً مرجعياً للقيم الأساسية للمؤسسة، التي تحتكم إليها في كافة جوانب عملها، على نحو يتسم بالفاعلية والكفاءة والشفافية ويخضع للمساءلة من خلال تعزيز ودعم أعلى المعايير التنظيمية والمبادئ والقواعد الأخلاقية.
+
+وتُعرف هذه المدونة القيم والمبادئ الأساسية لمؤسسة مُدرجات للتنمية، كمحددات أساسية تحكم كافة لوائح المؤسسة وسياساتها وإجراءاتها وعملياتها.`,
         "Code of Conduct",
-        "All Mudrajat team members, volunteers, and partners uphold the highest standards of integrity, respect, non-discrimination, and safeguarding—ensuring a safe, dignified, and transparent environment across all programs and field activities."
+        `The Code of Conduct of the Mudarajat Development Foundation serves as a reference framework for the Foundation's core values, which guide it in all aspects of its work, in a manner characterized by effectiveness, efficiency, and transparency, and subject to accountability through the promotion and support of the highest organizational standards, principles, and ethical norms.
+
+This Code defines the core values and principles of Mudarajat Development Foundation as fundamental guidelines governing all of the organization's regulations, policies, procedures, and operations.`,
+        {
+          buttonLabel: "قراءة مدونة السلوك الكاملة",
+          buttonLabelEn: "Read the Full Code of Conduct",
+          buttonHref: "/code-of-conduct/",
+        }
       ),
       section(
         "method",
-        "منهجيتنا",
-        "تبدأ منهجيتنا بالاستماع إلى احتياجات المجتمع، ثم تصميم المبادرات مع المشاركين، ومتابعة التنفيذ والاستفادة من النتائج.",
-        "Our Methodology",
-        "Our methodology starts by listening closely to community needs, co-designing initiatives with local participants, and continuously learning from implementation and outcomes."
+        "نهجنا التنموي",
+        `نستلهم نهجنا التنموي من إرث المدرجات الزراعية اليمنية، التي تجسّد قدرة الإنسان على فهم بيئته، وتوظيف مواردها، وتحويل تحدياتها إلى فرص من خلال المعرفة والعمل التراكمي.
+
+ومن هذا المنطلق، يرتكز نهج مُدرجات على فهم تعقيدات الواقع المحلي، والبناء على القدرات القائمة، وتكامل المعرفة والخبرات، وتطوير حلول تشاركية قابلة للتكيف والاستدامة.
+
+• فهم السياق وتحليل الجذور
+الانطلاق من الأسئلة الدقيقة وتحليل البيانات والاحتياجات والقدرات المحلية، لفهم الأسباب الكامنة وراء التحديات والعوامل المؤثرة في استمرارها.
+
+• التصميم التشاركي والابتكار
+إشراك المجتمعات والمؤسسات المحلية في تحديد الأولويات وابتكار الحلول وتصميم التدخلات، بالاستفادة من المعرفة والتكنولوجيا والخبرات المحلية والدولية.
+
+• بناء القدرات وتعزيز الملكية المحلية
+البناء على الخبرات والموارد القائمة، وتطوير قدرات الأفراد والمؤسسات، وتعزيز دورهم في صنع القرار وقيادة التغيير.
+
+• التنفيذ المرن وإدارة المخاطر
+ربط التخطيط بالنتائج والموارد، ومراعاة متغيرات السياق، وإدارة المخاطر، وتكييف التدخلات استناداً إلى الأدلة والمستجدات، بما يعزز جودة التنفيذ وكفاءته.
+
+• التعلم واستدامة التغيير
+توظيف نتائج المتابعة والتقييم والمعرفة المتولدة عن الممارسة في تحسين التدخلات، ونقل الخبرات، وتعزيز قدرة المجتمعات والمؤسسات المحلية على استدامة النتائج وتطويرها.`,
+        "Our Development Approach",
+        `We draw inspiration for our development approach from the legacy of Yemen's agricultural terraces, which embody human capacity to understand the environment, harness its resources, and turn challenges into opportunities through knowledge and cumulative effort.
+
+From this perspective, Mudarajat's approach is grounded in understanding the complexities of the local reality, building on existing capacities, integrating knowledge and expertise, and developing participatory solutions that are adaptable and sustainable.
+
+• Understanding Context and Analyzing Root Causes
+Starting with precise questions and analyzing local data, needs, and capacities to understand the underlying causes of challenges and the factors sustaining them.
+
+• Participatory Design and Innovation
+Engaging local communities and institutions in identifying priorities, innovating solutions, and designing interventions by drawing on knowledge, technology, and local and international expertise.
+
+• Capacity Building and Strengthening Local Ownership
+Building on existing expertise and resources, developing the capacities of individuals and institutions, and strengthening their role in decision-making and leading change.
+
+• Adaptive Implementation and Risk Management
+Linking planning to results and resources, accounting for contextual shifts, managing risks, and adapting interventions based on evidence and emerging realities to enhance implementation quality and efficiency.
+
+• Learning and Sustaining Change
+Applying monitoring and evaluation findings and practice-based knowledge to improve interventions, transfer expertise, and strengthen the ability of local communities and institutions to sustain and advance results.`
       ),
       section(
         "governance",
-        "التقارير والشفافية",
-        "نؤمن بأن الثقة تبدأ بالوضوح. تضم هذه المساحة الوثائق والتقارير المؤسسية والسياسات المعتمدة لضمان أعلى مستويات الحوكمة والمساءلة.",
-        "Reports & Transparency",
-        "We believe trust begins with clarity. This section brings together our institutional reports, accountability documents, and approved governance policies."
+        "الحوكمة والشفافية",
+        `تؤمن مدرجات بأن الحوكمة الرشيدة والشفافية والمساءلة من الركائز الأساسية لبناء مؤسسات فاعلة ومستدامة تحظى بثقة المجتمعات والشركاء.
+
+وتلتزم بتطوير أنظمتها وممارساتها المؤسسية وفقاً لمبادئ الإدارة الرشيدة، بما يضمن وضوح الأدوار والمسؤوليات، ونزاهة اتخاذ القرارات، وكفاءة إدارة الموارد، وتعزيز الرقابة والمساءلة، مع مراعاة خصوصية السياق المحلي والاستفادة من الخبرات والممارسات الدولية.
+
+وفي إطار التزامها بالشفافية، تحرص مُدرجات على إتاحة المعلومات المتعلقة بأعمالها وأدائها المؤسسي وإدارة مواردها، وتعزيز ثقافة التعلم والتحسين المستمر.`,
+        "Governance & Transparency",
+        `Mudarajat believes that good governance, transparency, and accountability are essential pillars for building effective, sustainable institutions that earn the trust of communities and partners.
+
+It is committed to developing its institutional systems and practices in accordance with the principles of good management—ensuring clarity of roles and responsibilities, integrity in decision-making, efficient resource management, and strengthened oversight and accountability, while respecting the specificities of the local context and drawing on international expertise and practices.
+
+As part of its commitment to transparency, Mudarajat is keen to make information related to its work, institutional performance, and resource management accessible, while fostering a culture of continuous learning and improvement.`
+      ),
+      section(
+        "philosophy",
+        "فلسفتنا التنموية",
+        `نؤمن في مُدرجات بأن التنمية المستدامة عملية تراكمية تنطلق من فهم عميق للواقع المحلي وجذور تحدياته، ومن قدرة المجتمعات على تحديد أولوياتها وابتكار الحلول وقيادة التغيير.
+
+وتقوم فلسفتنا على الاستثمار طويل الأمد في الإنسان والمؤسسات، من خلال تأهيل أجيال من الكوادر المحلية، وتعزيز قدرات المؤسسات، وربط المعرفة والخبرات المحلية بالتجارب والممارسات العالمية، بما يمكّن المجتمعات من تحويل تحدياتها إلى فرص للتنمية، ويعزز قدرتها على استدامة ما تحققه من تغيير.`,
+        "Our Development Philosophy",
+        `At Mudarajat, we believe that sustainable development is a cumulative process grounded in a deep understanding of the local context and the root causes of its challenges, as well as the ability of communities to define their priorities, innovate solutions, and lead change.
+
+Our philosophy is built on long-term investment in people and institutions—by training generations of local personnel, strengthening institutional capacities, and connecting local knowledge and expertise with global experiences and practices, enabling communities to transform their challenges into opportunities for development and sustain the change they achieve.`
+      ),
+      section(
+        "priorities",
+        "أولوياتنا التنموية",
+        "تنطلق أولويات مُدرجات التنموية من فهم الترابط بين التحديات الاجتماعية والاقتصادية والمؤسسية والبيئية التي تواجه المجتمعات المحلية، وما تتيحه المعرفة والتكنولوجيا والشراكات من فرص لمعالجتها. وتتسم هذه الأولويات بالمرونة والاستجابة للتحولات في السياق المحلي والاحتياجات المتجددة للمجتمعات.",
+        "Our Development Priorities",
+        "Mudarajat's development priorities stem from understanding the interconnection between the social, economic, institutional, and environmental challenges facing local communities, and the opportunities offered by knowledge, technology, and partnerships to address them. These priorities are flexible and responsive to shifts in the local context and the evolving needs of communities.",
+        {
+          type: "cards",
+          items: [
+            {
+              title: "الحوكمة والنزاهة والمساءلة",
+              titleEn: "Governance, Integrity & Accountability",
+              body: "تعزيز مبادئ الحوكمة والإدارة الرشيدة، وترسيخ ثقافة الشفافية والمساءلة، ومكافحة الفساد، وتطوير الممارسات المؤسسية التي تعزز النزاهة وكفاءة إدارة الموارد.",
+              bodyEn:
+                "Promoting the principles of good governance and sound management, instilling a culture of transparency and accountability, combating corruption, and developing institutional practices that reinforce integrity and efficient resource management.",
+            },
+            {
+              title: "التعليم وتنمية القدرات",
+              titleEn: "Education & Capacity Development",
+              body: "تعزيز فرص الوصول إلى التعليم الجيد والتعلم المستمر، وتنمية المعارف والمهارات، وتأهيل أجيال من الكوادر المحلية القادرة على الابتكار والمشاركة في قيادة التنمية.",
+              bodyEn:
+                "Expanding access to quality education and lifelong learning, developing knowledge and skills, and training generations of local personnel capable of innovating and participating in leading development.",
+            },
+            {
+              title: "العدالة وحقوق الإنسان والحماية",
+              titleEn: "Justice, Human Rights & Protection",
+              body: "تعزيز سيادة القانون والوصول إلى العدالة، وصون حقوق الإنسان، وتقوية أطر الحماية القانونية والمجتمعية، مع إيلاء أولوية للفئات الأكثر تأثراً بالفقر والتهميش والنزاعات.",
+              bodyEn:
+                "Strengthening the rule of law and access to justice, upholding human rights, and reinforcing legal and community protection frameworks, with priority given to groups most affected by poverty, marginalization, and conflict.",
+            },
+            {
+              title: "الحد من الفقر وبناء السلام",
+              titleEn: "Poverty Reduction & Peacebuilding",
+              body: "الإسهام في معالجة الأسباب الجذرية للفقر والتهميش، وتعزيز قدرة المجتمعات على الصمود والتعافي، ودعم التماسك الاجتماعي ومسارات بناء السلام.",
+              bodyEn:
+                "Contributing to addressing the root causes of poverty and marginalization, strengthening community resilience and recovery, and supporting social cohesion and peacebuilding pathways.",
+            },
+            {
+              title: "الإعلام المستقل والوصول إلى المعرفة",
+              titleEn: "Independent Media & Access to Knowledge",
+              body: "دعم الإعلام المستقل، وتعزيز الوصول إلى المعلومات والمعرفة الموثوقة، وتنمية الوعي المجتمعي والمشاركة المستنيرة في الشأن العام.",
+              bodyEn:
+                "Supporting independent media, strengthening access to reliable information and knowledge, and fostering public awareness and informed civic participation.",
+            },
+            {
+              title: "البيئة والطاقة النظيفة",
+              titleEn: "Environment & Clean Energy",
+              body: "تعزيز حماية البيئة والإدارة المستدامة للموارد الطبيعية، وتشجيع الحلول المبتكرة في مجالات الطاقة النظيفة والتكيف مع التغيرات المناخية.",
+              bodyEn:
+                "Promoting environmental protection and sustainable management of natural resources, and encouraging innovative solutions in clean energy and climate change adaptation.",
+            },
+            {
+              title: "التكنولوجيا والتحول الرقمي",
+              titleEn: "Technology & Digital Transformation",
+              body: "توظيف التكنولوجيا والابتكار الرقمي في تطوير المؤسسات، وتحسين الوصول إلى الخدمات والمعرفة، وتعزيز قدرة الأفراد والمجتمعات على الاستفادة من فرص التحول الرقمي.",
+              bodyEn:
+                "Harnessing technology and digital innovation to develop institutions, improve access to services and knowledge, and strengthen the capacity of individuals and communities to benefit from digital transformation opportunities.",
+            },
+          ],
+        }
       ),
     ],
     null,
     "Who We Are",
-    "Mudrajat Foundation for Development"
+    "Mudarajat Development Foundation"
   ),
 
   page(
@@ -341,14 +476,14 @@ export const pages = [
       section(
         "reports",
         "أين أجد التقارير والسياسات؟",
-        "تُتاح التقارير السنوية وتقارير الأنشطة والسياسات والحوكمة داخل صفحة «من نحن؟» وكذلك في قسم التقارير.",
+        "تُتاح التقارير والوثائق المؤسسية ضمن قسم الحوكمة والشفافية في صفحة «من نحن» وكذلك في قسم التقارير.",
         "Where can I find reports and governance policies?",
-        "Annual reports, program activity reports, and governance policies are available inside the Who We Are page as well as the Reports section."
+        "Institutional reports and governance policies are available under Governance & Transparency on the Who We Are page as well as in the Reports section."
       ),
     ],
     null,
     "Frequently Asked Questions",
-    "Clear answers about the foundation, its programs, and how to connect."
+    "Clear answers about the foundation, its areas of work, and how to connect."
   ),
 
   page(
@@ -398,25 +533,46 @@ export const settings = {
   ],
   values: [
     section(
-      "people",
-      "الإنسان أولًا",
-      "كرامة الإنسان وتكافؤ الفرص.",
-      "People First",
-      "Human dignity and equal opportunity at the heart of every initiative."
+      "ethics-integrity",
+      "الأخلاقية والنزاهة",
+      "الالتزام بأعلى المعايير الأخلاقية ومكافحة الفساد ومنع تضارب المصالح في كافة العمليات.",
+      "Ethics & Integrity",
+      "Adhering to the highest ethical standards, preventing corruption, and avoiding conflicts of interest across all operations."
     ),
     section(
-      "community",
-      "المشاركة تصنع الفرق",
-      "عمل مشترك مع المجتمع ومن أجله.",
-      "Participation Makes the Difference",
-      "Collective work built with the community and for the community."
+      "fairness-equality",
+      "العدالة والمساواة",
+      "الإنصاف وتكافؤ الفرص وعدم التمييز، والالتزام بالمساواة بين الجنسين وتمكين النساء.",
+      "Fairness & Gender Equality",
+      "Justice, equal opportunity, non-discrimination, and continuous commitment to gender equality and women's empowerment."
     ),
     section(
-      "trust",
-      "الثقة تبدأ بالوضوح",
-      "شفافية في العمل وتعلّم من النتائج.",
-      "Trust Begins with Clarity",
-      "Transparent practices and continuous learning from real outcomes."
+      "accountability-transparency",
+      "المساءلة والشفافية",
+      "تقييم وتدقيق منهجي، وانفتاح في إتاحة المعلومات حول الأداء والموارد وصنع القرار.",
+      "Accountability & Transparency",
+      "Systematic evaluation and audit, and openness in providing clear, timely information on performance, resources, and decision-making."
+    ),
+    section(
+      "localization-participation",
+      "التوطين والتشاركية",
+      "توطين أفضل المعايير والممارسات، والتشاور المستمر مع المجتمعات المحلية في جميع مراحل العمل.",
+      "Localization & Participation",
+      "Localizing best standards and practices and maintaining ongoing consultations with communities across every stage of work."
+    ),
+    section(
+      "safeguarding-do-no-harm",
+      "الصون واللاضرر",
+      "الوقاية الصارمة من أي أذى، وحفظ كرامة الأفراد وحماية الفئات الضعيفة والمهمشة.",
+      "Safeguarding & Do No Harm",
+      "Strict prevention of potential harm, preserving human dignity, and protecting vulnerable and marginalized groups."
+    ),
+    section(
+      "independence-impartiality",
+      "الاستقلالية والحياد",
+      "الحفاظ على استقلالية العمل وموضوعيته ونبذ العنف والامتثال للقوانين والصالح العام.",
+      "Independence & Impartiality",
+      "Preserving operational independence and objectivity, rejecting violence, and complying with laws and the public interest."
     ),
   ],
   slides: [
