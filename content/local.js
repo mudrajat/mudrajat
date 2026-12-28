@@ -553,23 +553,36 @@ Mudarajat is also committed to maintaining a minimum of 50% representation of wo
 
   page(
     "team",
-    "فريق المؤسسة",
-    "فريق عمل وشركاء يلتقون حول هدف تنموي مشترك.",
+    "فريقنا",
+    "نموذج عمل مؤسسي مرن يرتكز على فريق أساسي من الكوادر المؤهلة وتسانده خبرات فنية واستشارية متخصصة.",
     [
-      section("management", "الإدارة", "القيادة والتوجيه المؤسسي", "Leadership", "Institutional direction & governance"),
-      section("program", "البرامج", "تصميم وتنفيذ التدخلات التنموية", "Programs", "Program design & field implementation"),
-      section("communication", "التواصل والمعرفة", "التوثيق والإعلام والشراكات", "Communications & Knowledge", "Documentation, media & outreach"),
+      section(
+        "our-team",
+        "فريقنا",
+        `تتبنى مُدرجات نموذج عمل مؤسسياً مرناً، يرتكز على فريق أساسي من الكوادر المؤهلة يتولى إدارة العمل المؤسسي وتطوير البرامج والمشاريع والإشراف على تنفيذها، وتسانده خبرات فنية واستشارية متخصصة وفقاً لطبيعة التدخلات واحتياجاتها.
+
+ويهدف هذا النموذج إلى تحقيق التكامل بين الخبرات، وتعزيز كفاءة استخدام الموارد، وإتاحة المجال لتبادل المعرفة ونقل الخبرات وتطوير القدرات المؤسسية بصورة مستمرة.`,
+        "Our Team",
+        `Mudarajat adopts a flexible institutional operating model built on a core team of qualified personnel responsible for institutional management, developing programs and projects, and overseeing their implementation, supported by specialized technical and advisory expertise tailored to the nature and needs of each intervention.
+
+This model aims to integrate expertise, enhance resource efficiency, and create space for knowledge exchange, skills transfer, and continuous institutional capacity development.`
+      ),
       section(
         "partners",
-        "شركاؤنا",
-        "تُضاف أسماء وشعارات الجهات الشريكة بعد اعتمادها وموافقتها.",
-        "Our Partners",
-        "Partner organizations and logos are published upon formal approval and agreement."
+        "الشراكات",
+        "نؤمن في مُدرجات بأن الشراكات الفاعلة تنشأ من فهم مشترك للتحديات، وتتكامل فيها المعرفة والخبرات والموارد لتحقيق غايات تنموية مشتركة.",
+        "Partnerships",
+        "At Mudarajat, we believe effective partnerships emerge from a shared understanding of challenges, integrating knowledge, expertise, and resources to achieve common development goals.",
+        {
+          buttonLabel: "استكشف الشراكات",
+          buttonLabelEn: "Explore Partnerships",
+          buttonHref: "/join/#partnerships",
+        }
       ),
     ],
     null,
     "Our Team",
-    "A dedicated team and partners united around a shared development mission."
+    "A flexible institutional operating model built on a core team of qualified personnel supported by specialized technical and advisory expertise."
   ),
 
   page(

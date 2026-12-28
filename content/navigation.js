@@ -12,7 +12,7 @@ export const pageNames = {
     reports: "تقارير",
     videos: "الفيديو",
     gallery: "الجاليري",
-    team: "فريق المؤسسة",
+    team: "فريقنا",
     join: "التطوع والشراكات",
     contact: "تواصل معنا",
     faq: "الأسئلة الشائعة",
@@ -98,5 +98,6 @@ export function sectionUrl(page, key) {
   if (key === "programs") return "/programs/";
   if (key === "projects") return "/projects/";
   if (key === "code-of-conduct") return "/code-of-conduct/";
+  if (key === "team") return "/team/";
   return "/" + page + "/#" + key;
 }
