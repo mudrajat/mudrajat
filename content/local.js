@@ -7,12 +7,13 @@ const photos = [
   "/assets/terraces-landscape.jpg",
 ];
 
-const section = (key, title, body = "", titleEn = "", bodyEn = "") => ({
+const section = (key, title, body = "", titleEn = "", bodyEn = "", extra = {}) => ({
   key,
   title,
   body,
   titleEn,
   bodyEn,
+  ...extra,
 });
 
 const page = (
@@ -276,33 +277,172 @@ Our philosophy is built on long-term investment in people and institutions—by 
   page(
     "code-of-conduct",
     "مدونة السلوك",
-    "المبادئ الأخلاقية والمهنية التي تحكم عمل مؤسسة مُدرجات للتنمية.",
+    "تشكل مدونة سلوك مؤسسة مُدرجات للتنمية، إطاراً مرجعياً للقيم الأساسية للمؤسسة، التي تحتكم إليها في كافة جوانب عملها، على نحو يتسم بالفاعلية والكفاءة والشفافية ويخضع للمساءلة من خلال تعزيز ودعم أعلى المعايير التنظيمية والمبادئ والقواعد الأخلاقية.",
     [
       section(
-        "integrity",
-        "النزاهة والشفافية",
-        "الالتزام بالصدق والوضوح في جميع المعاملات الإدارية والمالية والميدانية، وتجنب أي تضارب في المصالح.",
-        "Integrity & Transparency",
-        "Upholding honesty and clarity across all administrative, financial, and field operations while avoiding conflicts of interest."
+        "principles",
+        "المبادئ والقيم",
+        "وتُعرف هذه المدونة القيم والمبادئ الأساسية لمؤسسة مُدرجات للتنمية، كمحددات أساسية تحكم كافة لوائح المؤسسة وسياساتها وإجراءاتها وعملياتها.",
+        "Principles and Values",
+        "This Code defines the core values and principles of Mudarajat Development Foundation as fundamental guidelines governing all of the organization's regulations, policies, procedures, and operations."
       ),
       section(
-        "dignity",
-        "احترام الكرامة وعدم التمييز",
-        "معاملة جميع أفراد المجتمع والمشاركين بإنصاف واحترام كامل، دون أي تمييز، وصون خصوصيتهم وسلامتهم في كافة الأنشطة.",
-        "Dignity & Non-Discrimination",
-        "Treating every community member and participant with fairness and respect, safeguarding their privacy, voice, and well-being across all activities."
+        "ethics",
+        "الأخلاقية",
+        "تحتكم مؤسسة مُدرجات للتنمية، في كافة جوانب عملها، إلى مجموعة من القيم الأخلاقية المُعرّفة في مدونة سلوكها وفي سياساتها ولوائحها، باعتبارها جزء رئيس من الثقافة التنظيمية لها، وتلتزم كذلك بوضع أسس المحاسبة الحازمة والفورية في مواجهة الخروج عن تلك القيم والأخلاقيات، بحسب مستوى خطورة كل مخالفة، ابتداءً من التنبيه ولفت النظر ومروراً بالجزاءات الملائمة، وانتهاءً بإنهاء الخدمة.",
+        "Ethics",
+        "In all aspects of its work, Mudarajat Development Foundation adheres to a set of ethical values defined in its Code of Conduct, policies, and regulations, considering them a key part of its organizational culture. It is also committed to establishing a framework for firm and immediate accountability in the event of deviations from these values and ethics, depending on the severity of each violation, ranging from warnings and reprimands through appropriate sanctions to termination of employment."
+      ),
+      section(
+        "fairness",
+        "العدالة",
+        "تلتزم مُدرجات بأن تكون كافة عملياتها ممتثلة لمبدأ العدالة والمساواة وتكافؤ الفرص، والتزامها بالتعامل مع الأشخاص أو المجموعات سواء كانوا من المستفيدين أو من العاملات والعاملين فيها على أساس متساوٍ، كما تلتزم بعدم التمييز على أي أساس عائلي أو حزبي أو ديني أو طائفي أو سياسي أو طبقي أو نوعي، أو على أي أساس آخر، كما تلتزم بتطوير إجراءات صارمة وواضحة لمنع التمييز بأشكاله كافة، بما يكفل تكافؤ الفرص والمساواة، والعدالة.",
+        "Fairness",
+        "Mudarajat is committed to ensuring that all its operations comply with the principles of justice, equality, and equal opportunity, and to treating individuals or groups—whether beneficiaries or employees—on an equal basis. It also commits to non-discrimination on any basis—whether family, party affiliation, religion, sect, politics, class, gender, or any other basis—and to developing strict and clear procedures to prevent discrimination in all its forms, thereby ensuring equal opportunity, equality, and justice."
+      ),
+      section(
+        "integrity",
+        "النزاهة",
+        "تلتزم مُدرجات، بأعلى درجات النزاهة في جميع عملياتها، الداخلية والخارجية، ومنع كافة أشكال الفساد والرشوة والاختلاس والمخالفات والأفعال غير القانونية التي تتسم بالتدليس أو الإخفاء أو انتهاك الثقة، وتلتزم بأن تكون كافة عملياتها خاضعة لأعلى معايير ومبادئ مكافحة الفساد والاختلاس والإثراء غير المشروع، ومكافحة غسيل الأموال وحظر دعم الإرهاب وكافة أشكال العنف.",
+        "Integrity",
+        "Mudarajat is committed to the highest standards of integrity in all its operations, both internal and external, and to preventing all forms of corruption, bribery, embezzlement, violations, and illegal acts characterized by fraud, concealment, or breach of trust; and is committed to ensuring that all its operations are subject to the highest standards and principles for combating corruption, embezzlement, and illicit enrichment, as well as for combating money laundering and prohibiting support for terrorism and all forms of violence."
       ),
       section(
         "accountability",
-        "المساءلة وحماية المشاركين",
-        "توفير قنوات واضحة وآمنة للملاحظات والشكاوى، والالتزام بالمراجعة الدورية لضمان جودة الأثر وسلامة بيئة العمل.",
-        "Accountability & Safeguarding",
-        "Maintaining safe, accessible feedback channels and regular reviews to ensure ethical impact and a safe working environment."
+        "المساءلة",
+        `تلتزم مُدرجات بتعزيز آليات تقييم وتدقيق منهجية، تشمل كافة جوانب ومستويات العمل، وتلتزم بأن تكون جميع سياساتها ولوائحها وإجراءاتها ضامنة للمساءلة الفعالة بصورة تتناسب مع الصلاحيات والمسؤوليات الممنوحة لكل مستوى مؤسسي، في جميع مستويات العمل دون أي استثناء.
+
+كما تلتزم مُدرجات بمبدأ المساءلة الداخلية من خلال توفير البنية العامة للمساءلة في المؤسسة وتحديد ما تستتبعه، ويسترشد مسار المساءلة الداخلية بحُزمة مبادئ أساسية للمساءلة، تشكل ركيزته، وتوفر الأساس الذي يُسند إليه تنفيذ سياسات المساءلة وعملياتها وأدواتها.
+وتلتزم مُدرجات بمبدأ المساءلة القانونية والأخلاقية في كل تعاملاتها داخل المؤسسة وخارجها، طبقاً لآليات محددة في لوائحها وسياساتها الداخلية.`,
+        "Accountability",
+        `Mudarajat is committed to strengthening systematic evaluation and audit mechanisms that cover all aspects and levels of operations, and is committed to ensuring that all its policies, regulations, and procedures guarantee effective accountability in a manner commensurate with the authorities and responsibilities granted to each organizational level, at all levels of operations without exception.
+
+Mudarajat is also committed to the principle of internal accountability by establishing the overall framework for accountability within the organization and defining its implications; the internal accountability process is guided by a set of fundamental principles of accountability, which form its cornerstone and provide the foundation upon which accountability policies, processes, and tools are implemented. Mudarajat is committed to the principles of legal and ethical accountability in all its dealings both within and outside the organization, in accordance with mechanisms specified in its internal regulations and policies.`
+      ),
+      section(
+        "transparency",
+        "الشفافية",
+        "تتبنى مُدرجات سياسة مسؤولة وواضحة وشفافة بشأن مهمتها وأهدافها والمبادئ الحاكمة لعملها، كما تهدف مُدرجات إلى تحقيق معايير عليا من الشفافية في نظامها المالي والإداري وعملية اتخاذ القرار والتمويل وإدارة الموارد، وتلتزم مُدرجات بالانفتاح لتقديم معلومات واضحة ودقيقة، في الوقت المناسب، للشركاء والداعمين وأصحاب المصلحة الآخرين، بما في ذلك الأمور الجوهرية المتعلقة بأداء المؤسسة وأنشطتها، والوضع المالي والاجتماعي والبيئي للمؤسسة، والأدوار والمسؤوليات، وعمليات صنع القرار، وأي مخاطر مرتبطة باستراتيجيات أعمالها وأنشطتها.",
+        "Transparency",
+        "Mudarajat adopts a responsible, clear, and transparent policy regarding its mission, objectives, and the principles governing its work. Mudarajat also aims to achieve the highest standards of transparency in its financial and administrative systems, decision-making processes, funding, and resource management. Mudarajat is committed to openness in providing clear, accurate, and timely information to partners, supporters, and other stakeholders, including material matters related to the organization's performance and activities, the organization's financial, social, and environmental status; roles and responsibilities; decision-making processes; and any risks associated with its business strategies and activities."
+      ),
+      section(
+        "legal",
+        "القانونية",
+        "تلتزم مُدرجات بأن تكون كافة أنشطتها، طبقاً للقوانين والتشريعات النافذة، وإرساء أطر عمل قانونية تضمن الحماية الكاملة للعاملات والعاملين في المؤسسة، كما تلتزم مُدرجات بمبدأ المساءلة القانونية والأخلاقية في كل تعاملاتها داخل المؤسسة وخارجها طبقاً لآليات محددة في سياساتها ولوائحها الداخلية.",
+        "Legal",
+        "Mudarajat is committed to ensuring that all its activities comply with applicable laws and regulations and to establishing legal frameworks that guarantee the full protection of the organization's employees. Mudarajat is also committed to the principle of legal and ethical accountability in all its dealings, both within and outside the organization, in accordance with mechanisms specified in its policies and internal regulations."
+      ),
+      section(
+        "conflicts-of-interest",
+        "منع تضارب المصالح",
+        "تلتزم مُدرجات، بمنع أي حالة تضارب مصالح، وتلتزم بالإفصاح عن أي حالة تضارب مصالح بشفافية، وبوضع سياسات وضمانات فعالة لمنع أي موقف يمكن أن يتأثر فيه قرار أي من العاملات والعاملين أثناء قيامه بمهامه في المؤسسة، بمصلحة شخصية مادية أو معنوية، تهمه هو شخصياً، أو تهم أحد أقاربه أو أصدقائه المقربين، أو بعداوات وكراهية تجاه آخرين، أو أي اعتبارات شخصية مباشرة أو غير مباشرة تضر بجودة ونزاهة عمل مُدرجات.",
+        "Prevention of Conflicts of Interest",
+        "Mudarajat is committed to preventing any conflict of interest, to transparently disclosing any conflict of interest, and to establishing effective policies and safeguards to prevent any situation in which the decision of any employee while performing their duties at the organization might be influenced by a personal interest—whether material or moral—whether such interests pertain to the employee personally, to a relative or close friend, to animosity or hatred toward others, or to any direct or indirect personal considerations that compromise the quality and integrity of Mudarajat's work."
+      ),
+      section(
+        "compliance",
+        "الامتثال",
+        "تلتزم مُدرجات بمبدأ الامتثال بمفهومه الواسع، للقيم والمبادئ والأخلاقيات، وللقوانين والأنظمة، واللوائح والسياسات، ولمقتضيات الصالح العام.",
+        "Compliance",
+        "Mudarajat is committed to the principle of compliance, in its broadest sense, with values, principles, and ethics; with laws, regulations, rules, and policies; and with the requirements of the public interest."
+      ),
+      section(
+        "localization",
+        "التوطين",
+        "مع إدراك مُدرجات لخصائص المجتمعات المحلية التي تعمل فيها، فهي تلتزم بالعمل على توطين المعايير والمبادئ والآليات والوسائل الفضلى المراكمة في مختلف الجوانب التي تعمل المؤسسة عليها.",
+        "Localization",
+        "Recognizing the characteristics of the local communities in which it operates, Mudarajat is committed to localizing the standards, principles, mechanisms, and best practices accumulated across the various aspects of the organization's operations."
+      ),
+      section(
+        "impact",
+        "الأثر",
+        "من أجل إحراز تقدم، تبذل مُدرجات، العناية الواجبة، من أجل أن تساهم أعمالها، في إحداث تغيير إيجابي، مع الأخذ بالاعتبار، أن العمل في ظل أوضاع إستثنائية، يتطلب، عملية مُراكمة طويلة، لإحداث أثر ملموس.",
+        "Impact",
+        "To achieve progress, Mudarajat exercises due diligence to ensure that its work contributes to positive change, recognizing that operating under exceptional circumstances requires a long-term process to achieve tangible impact."
+      ),
+      section(
+        "quality",
+        "الجودة",
+        "تلتزم مُدرجات بالعمل بدأب وتفاني لإنجاز أعمال بجودة عالية طبقاً لأفضل المعايير، بصورة تحقق المصلحة الفضلى للفئات والقضايا التي تخدمها.",
+        "Quality",
+        "Mudarajat is committed to working diligently and with dedication to deliver high-quality work in accordance with the highest standards, in a manner that serves the best interests of the groups and causes it supports."
+      ),
+      section(
+        "participation",
+        "التشاركية",
+        "تلتزم مُدرجات بإشراك النساء والرجال بشكل متساوٍ في عمليات الحوكمة والإدارة الجيدة للمؤسسة، وبما يتيح للجميع التعبير عن مواقفه وآرائه بشكل ديمقراطي وحر، واستيعاب مدخلات العمليات التشاركية حيثما أمكن، كما تلتزم المؤسسة بإجراء عمليات تشاور مستمرة مع الفئات المستهدفة من مشاريع مؤسسة مُدرجات في جميع مراحل دورة حياة عملياتها وأنشطتها، من التخطيط إلى التنفيذ إلى المتابعة والتقييم.",
+        "Participation",
+        "Mudarajat is committed to involving women and men equally in the organization's governance and good management processes, in a manner that allows everyone to express their positions and opinions freely and democratically, and to incorporate input from participatory processes wherever possible. The organization is also committed to conducting ongoing consultations with the target groups of Mudarajat's projects at all stages of the life cycle of its operations and activities, from planning through implementation to monitoring and evaluation."
+      ),
+      section(
+        "safeguarding",
+        "الصون",
+        "إن سياسات وتدابير وإجراءات الصون والحماية والوقاية الصارمة تمثل مكون أساسي من مكونات قيم وسياسات مؤسسة مُدرجات، ومضامين رؤيتها للحوكمة والامتثال والإدارة الجيدة والشفافية والمساءلة الداخلية، لذا تلتزم المؤسسة بكافة التدابير والإجراءات الهادفة للوقاية من أي أذى مُحتمل في إطار عملها، في مختلف مستوياته، من العاملات والعاملين في المؤسسة، والفئات المستهدفة بأنشطتها، وانتهاءً بمزودي الخدمات، وكل من له صلة بأعمال وأنشطة المؤسسة، وتلتزم ببناء آليات الاستجابة الفعالة للبلاغات والشكاوى والمؤشرات الدالة على احتمالية حدوث أي ضرر، ومن كافة أشكال الأذى التي تهدف سياسات وإجراءات وتدابير الصون في مُدرجات إلى الحماية والوقاية منها، وإلى منعها، ومنها: الاعتداء والاستغلال الجنسيين، التحرش الجنسي، التنمر، وبوجه أخص، أي سلوك سيء قد يطال الأفراد من الفئات الضعيفة، مثل الأطفال والمهمشين والنساء، بالإضافة للعاملات والعاملين في المؤسسة.",
+        "Safeguarding",
+        "Strict policies, measures, and procedures for safeguarding, protection, and prevention are a fundamental component of Mudarajat Foundation's values and policies, as well as of its vision for governance, compliance, good management, transparency, and internal accountability. Therefore, the Foundation is committed to all measures and procedures aimed at preventing any potential harm within the scope of its work, at all levels—from its employees and staff, to the groups targeted by its activities, and extending to service providers, as well as anyone else associated with the Foundation's work and activities. The Foundation is committed to establishing effective response mechanisms for reports, complaints, and indicators suggesting the potential for harm—including all forms of harm that Mudarajat's policies, procedures, and safeguards aim to protect against, prevent, and eliminate, such as: sexual assault and exploitation, sexual harassment, bullying, and, more specifically, any misconduct that may affect individuals from vulnerable groups, such as children, marginalized individuals, and women, in addition to the organization's employees."
+      ),
+      section(
+        "dignity",
+        "الكرامة والاحترام",
+        "تستجيب مُدرجات، لمخاوف ومصالح الفئات التي تعمل معها، بما يحترم حقوقهم ويحفظ كرامتهم، حيث تتعامل وفق مبدأ الاحترام وتعزيز الكرامة الإنسانية.",
+        "Dignity and Respect",
+        "Mudarajat responds to the concerns and interests of the groups with whom it works in a manner that respects their rights and preserves their dignity, operating in accordance with the principle of respect and the promotion of human dignity."
+      ),
+      section(
+        "do-no-harm",
+        "اللاضرر",
+        "تهدف كافة تدخلات وعمليات وأنشطة مُدرجات، بدرجة رئيسية، إلى إحداث أثر إيجابي، مع التزامها الدائم بمبدأ اللاضرر، للأفراد والمجتمع، وعلى رأس ذلك، الفئات الضعيفة والمهمشة، لذا تلتزم مُدرجات، بوضع كافة التدابير والضمانات، الكفيلة بمنع أي ضرر محتمل لعملياتها على الفئات الهشة والضعيفة، ومراعاة ذلك في مختلف مراحل العمل، ابتداءً من مرحلة التصميم القبلي، ومروراً بمرحلة التنفيذ، وانتهاءً بمرحلة التقييم والتدقيق البعدي، ومن ذلك، تعزيز الاستجابة المؤسسية الفعالة، من خلال آليات الشكاوى والإبلاغ والمساءلة الداخلية، وآليات التقييم والمتابعة والتعلم، ومساقات التثقيف والتوعية وبناء القدرات للعاملات والعاملين في المؤسسة، كالتزام مؤسسي، برفع وتوطين، الحساسية المهنية والأخلاقية، لمبدأ اللاضرر، والامتثال لمقتضياته.",
+        "Do No Harm",
+        "All of Mudarajat's interventions, processes, and activities are primarily aimed at creating a positive impact, while maintaining a constant commitment to the principle of do no harm to individuals and society—and, above all, to vulnerable and marginalized groups. Therefore, Mudarajat is committed to putting in place all necessary measures and safeguards to prevent any potential harm that its operations might cause to vulnerable and marginalized groups, and to take this into account at all stages of work—from the pre-design phase, through the implementation phase, to the post-evaluation and audit phase. This includes strengthening an effective institutional response through internal complaint, reporting, and accountability mechanisms; evaluation, monitoring, and learning mechanisms; and education, awareness-raising, and capacity-building programs for the organization's staff—as an institutional commitment to upholding and embedding professional and ethical sensitivity to the principle of do no harm and compliance with its requirements."
+      ),
+      section(
+        "independence",
+        "الاستقلالية والحياد",
+        "تلتزم مُدرجات، بتجنب أي نشاط قد يخلق تعارضاً مع استقلالية عملها وحياديته وموضوعيته، لا تدعم مُدرجات أي طرف سياسي، ولا تعمل كأداة سياسية لأي جهة محلية أو إقليمية أو دولية.",
+        "Independence and Impartiality",
+        "Mudarajat is committed to avoiding any activity that may create a conflict with the independence, impartiality, and objectivity of its work. Mudarajat does not support any political party, nor does it act as a political tool for any local, regional, or international entity."
+      ),
+      section(
+        "respect-for-employees",
+        "احترام العاملات والعاملين",
+        `تتعامل مُدرجات، مع العاملات والعاملين فيها، ومع إسهاماتهم في دورة العمل، باحترام يقتضي فهم خصائصهم واحتياجاتهم البشرية والنفسية والعائلية، وأنهم ليسوا مجرد تروس، وفهم الخصائص والمتطلبات الشخصية للعاملات والعاملين، والتجاوب معها بما يحقق حالة نفسية متوازنة ومستدامة لهم، في ذات الوقت الذي تُفعّل آليات التقييم والمساءلة بإنصاف ومسؤولية وفق مدخلات ومعطيات ومعايير دقيقة وعادلة.
+
+وتلتزم مُدرجات، بحماية حقوق العاملات والعاملين فيها، وبتطوير سلم أجور يتسم بالعدل والإنصاف والوضوح والمعيارية، وتطوير عقود عمل تتوافق مع قانون العمل اليمني وموارد المؤسسة.`,
+        "Respect for Employees",
+        `Mudarajat treats its employees and their contributions to the work process with respect, which requires an understanding of their human, psychological, and family characteristics and needs—recognizing that they are not mere cogs in a machine. It also requires understanding the personal characteristics and requirements of employees and responding to them in a way that fosters a balanced and sustainable psychological state for them, while simultaneously implementing evaluation and accountability mechanisms fairly and responsibly, based on precise and equitable inputs, data, and standards.
+
+Mudarajat is committed to protecting the rights of its employees and to developing a wage scale characterized by fairness, equity, clarity, and standardization, as well as employment contracts that comply with Yemeni labor law and the organization's resources.`
+      ),
+      section(
+        "gender-equality",
+        "المساواة بين الجنسين",
+        `تلتزم مُدرجات، بالمساواة بين الجنسين، في مختلف العمليات التي تُنفذها، والعمل باستمرار على تمكين النساء، والتزام نهج إداري، مراعي لمسائل النوع الاجتماعي، والمساواة بين الجنسين في مختلف جوانب عمل المؤسسة.
+
+كما تلتزم مُدرجات بالحفاظ على نسبة تمثيل الكادر النسائي العامل بنسبة 50%، كحد أدنى، ومراعاة النوع الاجتماعي وخصوصيات النساء، وعدم التمييز بين الجنسين، في كافة السياسات والإجراءات، وبمراعاة الفئات المهمشة والضعيفة في كافة عملياتها وأنشطتها.`,
+        "Gender Equality",
+        `Mudarajat is committed to gender equality in all its operations, to continuously working toward the empowerment of women, and to adopting a management approach that takes gender issues and gender equality into account in all aspects of the organization's work.
+
+Mudarajat is also committed to maintaining a minimum of 50% representation of women in its workforce, taking gender and women's specific needs into account, ensuring non-discrimination based on gender in all policies and procedures, and considering marginalized and vulnerable groups in all its operations and activities.`
+      ),
+      section(
+        "intellectual-property",
+        "احترام الملكية الفكرية",
+        "تلتزم مُدرجات، باحترام حقوق الملكية الفكرية من خلال الإشارة بوضوح، عند استخدام مواداً أو مخرجات لجهات أخرى.",
+        "Respect for Intellectual Property",
+        "Mudarajat is committed to respecting intellectual property rights by clearly citing sources when using materials or outputs from third parties."
+      ),
+      section(
+        "rejection-of-violence",
+        "نبذ العنف",
+        "تحظر مُدرجات، على جميع العاملات والعاملين فيها، بجميع مستوياتهم، التورط في أي شكل من أشكال دعم العنف أو الدعوة إليه أو التبرير له تحت أي ظرف.",
+        "Rejection of Violence",
+        "Mudarajat prohibits all its employees, at all levels, from engaging in any form of supporting, advocating for, or justifying violence under any circumstances."
       ),
     ],
     null,
     "Code of Conduct",
-    "The ethical and professional principles guiding Mudrajat Foundation for Development."
+    "The Code of Conduct of the Mudarajat Development Foundation serves as a reference framework for the Foundation's core values, which guide it in all aspects of its work, in a manner characterized by effectiveness, efficiency, and transparency, and subject to accountability through the promotion and support of the highest organizational standards, principles, and ethical norms."
   ),
 
   page(

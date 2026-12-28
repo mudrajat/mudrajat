@@ -96,5 +96,6 @@ export function getSections(page, locale = "ar") {
 export function sectionUrl(page, key) {
   if (key === "programs") return "/programs/";
   if (key === "projects") return "/projects/";
+  if (key === "code-of-conduct") return "/code-of-conduct/";
   return "/" + page + "/#" + key;
 }
