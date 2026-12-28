@@ -188,15 +188,16 @@ header {
 }
 
 .brand-wordmark {
-  font-size: 27px;
+  font-size: 24px;
   font-weight: 800;
   line-height: 1;
   color: var(--ink);
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 html[lang="en"] .brand-wordmark {
-  font-size: 23px;
+  font-size: 19px;
   letter-spacing: -0.02em;
 }
 
@@ -251,34 +252,7 @@ html[lang="en"] .brand-wordmark {
 }
 
 .sub-toggle {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 32px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  border-radius: 5px;
-}
-
-.sub-toggle::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.18s ease;
-}
-
-.sub-toggle[aria-expanded="true"]::after {
-  transform: translateY(2px) rotate(225deg);
-}
-
-.sub-toggle:hover,
-.sub-toggle:focus-visible {
-  background: var(--panel);
-  color: var(--ink);
+  display: none;
 }
 
 .sub-panel {
@@ -561,31 +535,11 @@ section {
 .section-heading-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   transition: color 0.2s ease;
-}
-
-.section-heading-link::after {
-  content: "←";
-  font-size: 0.72em;
-  color: var(--gold-deep);
-  transition: transform 0.2s ease;
-}
-
-[dir="ltr"] .section-heading-link::after {
-  content: "→";
 }
 
 .section-heading-link:hover {
   color: var(--gold-deep);
-}
-
-.section-heading-link:hover::after {
-  transform: translateX(-4px);
-}
-
-[dir="ltr"] .section-heading-link:hover::after {
-  transform: translateX(4px);
 }
 
 .section-action-link {
@@ -1270,7 +1224,7 @@ html[lang="en"] .hero-statement {
 .portrait-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 28px 24px;
   border: 1px solid var(--line);
   border-top: 3px solid var(--gold);
@@ -1279,29 +1233,10 @@ html[lang="en"] .hero-statement {
   transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
-.portrait-card::after {
-  content: "←";
-  font-size: 18px;
-  color: var(--gold-deep);
-  transition: transform 0.2s ease;
-}
-
-[dir="ltr"] .portrait-card::after {
-  content: "→";
-}
-
 .portrait-card:hover {
   background: var(--panel);
   border-top-color: var(--gold-deep);
   transform: translateY(-3px);
-}
-
-.portrait-card:hover::after {
-  transform: translateX(-4px);
-}
-
-[dir="ltr"] .portrait-card:hover::after {
-  transform: translateX(4px);
 }
 
 .portrait-card h3 {
@@ -2127,8 +2062,27 @@ details[open] p {
     padding-block: 14px;
   }
   .sub-toggle {
+    display: grid;
+    place-items: center;
     width: 44px;
     height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 5px;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .sub-toggle::after {
+    content: "+";
+  }
+  .sub-toggle[aria-expanded="true"]::after {
+    content: "−";
+  }
+  .sub-toggle:hover,
+  .sub-toggle:focus-visible {
+    background: var(--panel);
+    color: var(--ink);
   }
   .sub-panel {
     position: static;
@@ -2205,7 +2159,10 @@ details[open] p {
     height: 28px;
   }
   .brand-wordmark {
-    font-size: 22px;
+    font-size: 19px;
+  }
+  html[lang="en"] .brand-wordmark {
+    font-size: 16px;
   }
   .cinema {
     min-height: 540px;
