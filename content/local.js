@@ -47,7 +47,7 @@ export const pages = [
         "Development begins with people.\nAnd grows through shared action.",
         "We contribute to improving the lives of individuals and communities, giving priority to supporting the groups most affected by poverty, marginalization, and conflict while strengthening their protection frameworks. We work to train local personnel, build institutional capacities, and harness knowledge, technology, and partnerships to empower communities to innovate sustainable solutions that address their challenges at the root."
       ),
-      section("programs", "برامجنا", "", "Our Programs", ""),
+      section("programs", "مجالات عملنا", "", "Our Areas of Work", ""),
       section("values", "قيم تقود العمل", "", "Values Guiding Our Work", ""),
       section("knowledge", "معرفة", "", "Knowledge", ""),
       section(
@@ -447,34 +447,48 @@ Mudarajat is also committed to maintaining a minimum of 50% representation of wo
 
   page(
     "programs",
-    "برامجنا",
-    "مجالات العمل والتدخلات التي نعمل من خلالها على بناء القدرات وتمكين المجتمع.",
+    "مجالات عملنا",
+    "تنطلق مدرجات من قناعة بأن معالجة التحديات التنموية من جذورها تتطلب استثماراً طويل الأجل في الإنسان والمؤسسات، وفهماً معمقاً للواقع المحلي، وشراكات تجمع بين المعرفة والخبرات والموارد المحلية والدولية. وفي هذا الإطار، تتكامل مجالات عملنا في أربعة مسارات تعزز قدرة الأفراد والمؤسسات والمجتمعات على ابتكار الحلول والمشاركة في تنفيذها واستدامتها.",
     [
       section(
-        "listen",
-        "الاستماع لاحتياجات المجتمع",
+        "context",
+        "فهم السياق وتحليل الجذور",
         "",
-        "Listening to community needs",
+        "Understanding Context & Analyzing Root Causes",
         ""
       ),
       section(
         "design",
-        "تصميم المبادرات مع المشاركين",
+        "التصميم التشاركي والابتكار",
         "",
-        "Co-designing initiatives with participants",
+        "Participatory Design & Innovation",
         ""
       ),
       section(
-        "follow",
-        "التنفيذ والمتابعة والتعلّم",
+        "ownership",
+        "بناء القدرات وتعزيز الملكية المحلية",
         "",
-        "Implementation, follow-up, and continuous learning",
+        "Capacity Building & Strengthening Local Ownership",
+        ""
+      ),
+      section(
+        "adaptive",
+        "التنفيذ المرن وإدارة المخاطر",
+        "",
+        "Adaptive Implementation & Risk Management",
+        ""
+      ),
+      section(
+        "learning",
+        "التعلم واستدامة التغيير",
+        "",
+        "Learning & Sustaining Change",
         ""
       ),
     ],
     photos[0],
-    "Our Programs",
-    "Core areas of work and interventions focused on building capacities and strengthening community participation."
+    "Our Areas of Work",
+    "Mudarajat is guided by the conviction that addressing development challenges at their roots requires long-term investment in people and institutions, a deep understanding of the local context, and partnerships that bring together local and international knowledge, expertise, and resources. Within this framework, our areas of work are integrated across four tracks that strengthen the capacity of individuals, institutions, and communities to innovate solutions and participate in implementing and sustaining them."
   ),
 
   page(
@@ -597,14 +611,14 @@ Mudarajat is also committed to maintaining a minimum of 50% representation of wo
   page(
     "faq",
     "الأسئلة الشائعة",
-    "إجابات واضحة حول المؤسسة وبرامجها وطرق التواصل.",
+    "إجابات واضحة حول المؤسسة ومجالات عملها وطرق التواصل.",
     [
       section(
         "programs",
-        "كيف أتعرف على البرامج؟",
-        "انتقل إلى صفحة برامجنا للاطلاع على مجالات العمل والتدخلات الرئيسية.",
-        "How can I explore your programs?",
-        "Visit the Programs page to browse our core areas of work and interventions."
+        "كيف أتعرف على مجالات عمل المؤسسة؟",
+        "انتقل إلى صفحة مجالات عملنا للاطلاع على مسارات العمل والتدخلات الرئيسية.",
+        "How can I explore your areas of work?",
+        "Visit the Our Areas of Work page to browse our four core tracks and interventions."
       ),
       section(
         "join",
@@ -760,34 +774,52 @@ export const settings = {
 
 export const programs = [
   {
-    slug: "learning",
-    title: "التعليم وبناء القدرات",
-    titleEn: "Education & Capacity Building",
-    summary: "فرص للتعلّم وتطوير المهارات، وبناء قدرات الأفراد للمشاركة في تنمية مجتمعهم.",
-    summaryEn: "Opportunities for continuous learning, skill development, and equipping individuals to contribute to community progress.",
+    slug: "capacity-building",
+    title: "بناء القدرات والتطوير المؤسسي",
+    titleEn: "Capacity Building & Institutional Development",
+    summary:
+      "نؤمن بأن الاستثمار في تأهيل أجيال من الكوادر المحلية المتخصصة يمثل ركيزة أساسية للتنمية المستدامة. ونهتم بتطوير المعارف والمهارات والقدرات القيادية، وبناء مؤسسات فاعلة تتسم بالحوكمة الرشيدة والشفافية والمساءلة، من خلال تطوير أنظمتها الإدارية والمالية، وتعزيز النزاهة ومكافحة الفساد، وتوظيف التكنولوجيا في تحسين أدائها واستدامتها.",
+    summaryEn:
+      "We believe that investing in training generations of specialized local personnel is a fundamental pillar of sustainable development. We focus on developing knowledge, skills, and leadership capacities, and building effective institutions characterized by good governance, transparency, and accountability—by strengthening their administrative and financial systems, promoting integrity and anti-corruption, and harnessing technology to improve their performance and sustainability.",
     image: photos[0],
-    imageAlt: "ورشة تعليم وبناء قدرات",
-    imageAltEn: "Education and capacity building workshop",
+    imageAlt: "بناء القدرات والتطوير المؤسسي",
+    imageAltEn: "Capacity building and institutional development workshop",
   },
   {
-    slug: "livelihood",
-    title: "التمكين الاقتصادي",
-    titleEn: "Economic Empowerment",
-    summary: "مبادرات لدعم المهارات المهنية وتطوير فرص العمل والمشروعات المحلية.",
-    summaryEn: "Initiatives supporting vocational crafts, practical entrepreneurship, and sustainable local livelihood opportunities.",
-    image: photos[1],
-    imageAlt: "ورشة التمكين الاقتصادي والمهارات المهنية",
-    imageAltEn: "Economic empowerment and vocational skills workshop",
-  },
-  {
-    slug: "participation",
-    title: "المشاركة المجتمعية",
-    titleEn: "Community Participation",
-    summary: "مساحات للحوار والتعاون، ومبادرات يشارك فيها أفراد المجتمع لتحديد احتياجاتهم والعمل عليها.",
-    summaryEn: "Inclusive spaces for dialogue and cooperation where community members identify priorities and lead local solutions.",
+    slug: "community-protection",
+    title: "التنمية والحماية المجتمعية",
+    titleEn: "Community Development & Protection",
+    summary:
+      "نسعى إلى تمكين المجتمعات من تحديد أولوياتها والمشاركة في ابتكار الحلول للتحديات التي تواجهها، مع إيلاء اهتمام خاص بدعم الفئات الأكثر تأثراً بالفقر والتهميش والنزاعات. ويشمل اهتمامنا تعزيز أطر الحماية القانونية والمجتمعية، وسيادة القانون والعدالة وحقوق الإنسان، ودعم المبادرات المحلية التي تسهم في تعزيز التماسك الاجتماعي وبناء السلام.",
+    summaryEn:
+      "We strive to empower communities to identify their priorities and participate in devising solutions to the challenges they face, with particular emphasis on supporting the groups most affected by poverty, marginalization, and conflict. Our focus includes strengthening legal and community protection frameworks, promoting the rule of law, justice, and human rights, and supporting local initiatives that enhance social cohesion and peacebuilding.",
     image: photos[2],
-    imageAlt: "مبادرات المشاركة المجتمعية",
-    imageAltEn: "Community participation initiative",
+    imageAlt: "التنمية والحماية المجتمعية",
+    imageAltEn: "Community development and protection initiative",
+  },
+  {
+    slug: "research-policy",
+    title: "البحوث والمعرفة والسياسات العامة",
+    titleEn: "Research, Knowledge & Public Policy",
+    summary:
+      "نؤمن بأن الوصول إلى حلول فاعلة يبدأ بطرح الأسئلة الدقيقة وفهم الواقع بمختلف أبعاده. ونهتم بإنتاج المعرفة وتبادلها، وإجراء البحوث والدراسات التطبيقية، وتحليل السياسات العامة، وتطوير الأدوات المعرفية، بما يسهم في ابتكار الحلول، وتحسين الممارسات التنموية، ودعم صنع القرارات المستندة إلى الأدلة.",
+    summaryEn:
+      "We believe that reaching effective solutions begins with asking precise questions and understanding reality in all its dimensions. We focus on producing and sharing knowledge, conducting applied research and studies, analyzing public policies, and developing knowledge tools that contribute to innovating solutions, improving development practices, and supporting evidence-based decision-making.",
+    image: photos[3],
+    imageAlt: "البحوث والمعرفة والسياسات العامة",
+    imageAltEn: "Research, knowledge, and public policy dialogue",
+  },
+  {
+    slug: "partnerships-localization",
+    title: "الشراكات والتوطين",
+    titleEn: "Partnerships & Localization",
+    summary:
+      "نسعى إلى تعزيز القيادة والملكية المحلية للتنمية من خلال بناء شراكات متكافئة تجمع بين الفاعلين المحليين والدوليين، وتيسير الوصول إلى الموارد والمعرفة والخبرات، وتعزيز التعاون والوساطة المؤسسية بين الجهات المانحة والمؤسسات المحلية، بما يوسع مشاركة المجتمعات في تصميم التدخلات التنموية وصنع القرارات المتعلقة بها وتنفيذها.",
+    summaryEn:
+      "We seek to strengthen local leadership and ownership of development by building equitable partnerships that bring together local and international actors, facilitating access to resources, knowledge, and expertise, and fostering institutional cooperation and intermediation between donors and local institutions—expanding community participation in designing, deciding on, and implementing development interventions.",
+    image: photos[1],
+    imageAlt: "الشراكات والتوطين",
+    imageAltEn: "Partnerships and localization collaboration",
   },
 ];
 

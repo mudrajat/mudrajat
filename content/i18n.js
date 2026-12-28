@@ -76,7 +76,7 @@ export const ui = {
     backHome: "العودة للرئيسية",
     searchKinds: {
       page: "صفحة",
-      program: "برنامج",
+      program: "مجال عمل",
       project: "مشروع",
       resource: "معرفة ووثائق",
       report: "تقرير",
@@ -162,7 +162,7 @@ export const ui = {
     backHome: "Back to Home",
     searchKinds: {
       page: "Page",
-      program: "Program",
+      program: "Area of Work",
       project: "Project",
       resource: "Knowledge & Docs",
       report: "Report",
