@@ -588,19 +588,76 @@ This model aims to integrate expertise, enhance resource efficiency, and create 
   page(
     "join",
     "التطوع والشراكات",
-    "مساحة للتطوع وتقديم مقترحات التعاون والشراكة المجتمعية.",
+    "مساحة للتطوع وبناء شراكات متكافئة وطويلة الأمد مع مؤسسة مُدرجات للتنمية.",
     [
       section(
-        "intro",
-        "معًا نصنع أثرًا مستدامًا.",
-        "شارك بخبرتك، أو اقترح مبادرة، أو افتح بابًا للتعاون المشترك مع مؤسسة مُدرجات للتنمية.",
-        "Together we create lasting impact.",
-        "Contribute your skills, propose a local initiative, or explore a collaboration with Mudrajat Foundation for Development."
+        "volunteering",
+        "التطوع",
+        `نؤمن في مُدرجات بأن التطوع ركيزة من ركائز المشاركة المجتمعية، ومساحة لتبادل المعرفة والخبرات، وفرصة للأفراد لتنمية قدراتهم وتوظيف مهاراتهم في خدمة مجتمعاتهم.
+
+ونتطلع إلى إتاحة فرص تطوعية متنوعة ضمن برامجنا ومشاريعنا، تجمع بين التطوع المجتمعي والمهني والمعرفي، وتفتح المجال أمام الكفاءات اليمنية في الداخل والخارج للمساهمة في جهود التنمية.`,
+        "Volunteering",
+        `At Mudarajat, we believe that volunteering is a cornerstone of community participation, a space for exchanging knowledge and expertise, and an opportunity for individuals to develop their capabilities and apply their skills in service of their communities.
+
+We look forward to offering diverse volunteering opportunities across our programs and projects—combining community, professional, and knowledge-based volunteering—and opening the door for Yemeni talents both inside Yemen and abroad to contribute to development efforts.`
+      ),
+      section(
+        "partnerships",
+        "الشراكات",
+        `نؤمن في مُدرجات بأن الشراكات الفاعلة تنشأ من فهم مشترك للتحديات، وتتكامل فيها المعرفة والخبرات والموارد لتحقيق غايات تنموية مشتركة.
+
+ونتطلع إلى بناء شراكات متكافئة وطويلة الأمد، تقوم على الثقة والشفافية والمسؤولية المشتركة واحترام استقلالية الأطراف، وتعزز القيادة والملكية المحلية للتنمية.
+
+• الجهات المانحة والمؤسسات التمويلية
+التعاون في تطوير مبادرات وبرامج تستجيب للأولويات المحلية، واستكشاف فرص الاستثمار التنموي في بناء القدرات وتعزيز فاعلية المؤسسات وتمكين المجتمعات.
+
+• المنظمات الدولية والإقليمية
+التعاون في تصميم البرامج والمشاريع التنموية وتنفيذها، وتبادل الخبرات والمنهجيات، وتطوير شراكات تعزز التوطين وتراعي خصوصية السياق اليمني.
+
+• منظمات المجتمع المدني والمبادرات المحلية
+تطوير المبادرات المشتركة، وتبادل المعرفة والخبرات، وتعزيز القدرات المؤسسية، وبناء الشبكات والتحالفات حول القضايا ذات الاهتمام المشترك.
+
+• المؤسسات الحكومية والسلطات المحلية
+التعاون في تطوير القدرات المؤسسية، وتعزيز مبادئ الحوكمة والإدارة الرشيدة، ودعم التخطيط التشاركي وتحسين الاستجابة للاحتياجات التنموية للمجتمعات المحلية.
+
+• الجامعات ومراكز البحوث
+التعاون في إجراء البحوث والدراسات التطبيقية، وإنتاج المعرفة وتبادلها، وتطوير الأدوات والمنهجيات التي تسهم في معالجة التحديات التنموية وإثراء السياسات العامة.
+
+• القطاع الخاص
+تطوير مبادرات المسؤولية الاجتماعية، وتوظيف الخبرات والموارد والتكنولوجيا والابتكار في إيجاد حلول مستدامة للتحديات المجتمعية.
+
+لنبنِ شراكة معاً
+نرحب بالأفكار والمبادرات وفرص التعاون التي تتقاطع مع رسالتنا وأولوياتنا التنموية، ونتطلع إلى استكشاف ما يمكننا تحقيقه معاً.`,
+        "Partnerships",
+        `At Mudarajat, we believe that effective partnerships emerge from a shared understanding of challenges, integrating knowledge, expertise, and resources to achieve common development goals.
+
+We look forward to building equitable, long-term partnerships based on trust, transparency, shared responsibility, and respect for the independence of all parties, strengthening local leadership and ownership of development.
+
+• Donors and Funding Institutions
+Collaborating to develop initiatives and programs that respond to local priorities, and exploring development investment opportunities in capacity building, institutional effectiveness, and community empowerment.
+
+• International and Regional Organizations
+Collaborating to design and implement development programs and projects, exchange expertise and methodologies, and build partnerships that promote localization and respect the specificities of the Yemeni context.
+
+• Civil Society Organizations and Local Initiatives
+Developing joint initiatives, exchanging knowledge and expertise, strengthening institutional capacities, and building networks and coalitions around issues of common concern.
+
+• Government Institutions and Local Authorities
+Collaborating to strengthen institutional capacities, promote good governance and sound management principles, support participatory planning, and improve responsiveness to local communities' development needs.
+
+• Universities and Research Centers
+Collaborating to conduct applied research and studies, produce and share knowledge, and develop tools and methodologies that address development challenges and enrich public policy.
+
+• The Private Sector
+Developing corporate social responsibility initiatives and harnessing expertise, resources, technology, and innovation to create sustainable solutions for community challenges.
+
+Let's Build a Partnership Together
+We welcome ideas, initiatives, and collaboration opportunities that align with our mission and development priorities, and we look forward to exploring what we can achieve together.`
       ),
     ],
     photos[0],
     "Volunteering & Partnerships",
-    "A dedicated space for volunteering and community partnership proposals."
+    "A dedicated space for volunteering and building equitable, long-term partnerships with Mudarajat Development Foundation."
   ),
 
   page(
